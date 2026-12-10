@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumo Tea House | A tea house above the clouds</title>
+<meta name="description" content="A fictional mountain tea house, built as a 4K scroll-driven parallax demo with Nano Banana 3 on EvoLink.">
+<link rel="preload" as="image" href="assets/layers/s1-scene-3840.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage-loader" aria-hidden="true"><span>Kumo</span></div>
+
+<header id="corner" inert>
+  <a class="brand-mark" href="#top" data-jump="0">Kumo</a>
+  <button class="btn btn-solid" type="button" data-open="reserve">Reserve a seat</button>
+</header>
+
+<main id="stage">
+  <section class="scene" id="s1" aria-label="Kumo Tea House">
+    <div class="frame">
+      <img class="layer" data-z="scene" src="assets/layers/s1-scene-3840.webp" alt="A cedar tea house on a ridge above a valley of morning cloud">
+      <div class="cover">
+        <h1 class="cover-title">Kumo</h1>
+        <p class="cover-line">A tea house above the clouds, open from first light.</p>
+      </div>
+      <img class="layer" data-z="mid" src="assets/layers/s1-mid-3840.webp" alt="">
+      <img class="layer" data-z="near" src="assets/layers/s1-near-3840.webp" alt="">
+    </div>
+  </section>
+
+  <section class="scene" id="s2" aria-label="The walk up">
+    <div class="frame">
+      <img class="layer" data-z="scene" src="assets/layers/s2-scene-3840.webp" alt="Moss-covered stone steps climbing through a cedar forest in morning fog">
+      <img class="layer" data-z="mid" src="assets/layers/s2-mid-3840.webp" alt="">
+      <img class="layer" data-z="near" src="assets/layers/s2-near-3840.webp" alt="">
+    </div>
+    <div class="copy copy-s2">
+      <h2>Forty minutes on foot, worth every step</h2>
+      <p>The old cedar path climbs 312 stone steps from the village bus stop. Wear real shoes. The kettle will be on when you reach the top.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="s3" aria-label="The tea">
+    <div class="frame">
+      <img class="layer" data-z="scene" src="assets/layers/s3-scene-3840.webp" alt="Terraced tea fields in the valley below, seen through the tea room window">
+      <div class="copy copy-s3">
+        <h2>Every cup grows on the slope below</h2>
+        <p>Our sencha comes from the terraces you can see from this window, picked by three families who have farmed them since 1952.</p>
+      </div>
+      <img class="layer" data-z="mid" src="assets/layers/s3-mid-3840.webp" alt="">
+      <img class="layer" data-z="near" src="assets/layers/s3-near-3840.webp" alt="">
+    </div>
+  </section>
+
+  <section class="scene" id="s4" aria-label="Matcha">
+    <div class="frame">
+      <img class="layer" data-z="scene" src="assets/layers/s4-scene-3840.webp" alt="A dim tea room corner with an iron kettle on a brazier by the paper window">
+      <img class="layer" data-z="mid" src="assets/layers/s4-mid-3840.webp" alt="A bowl of freshly whisked matcha on a wooden tray">
+    </div>
+    <div class="copy copy-s4">
+      <h2>Whisked to order, one bowl at a time</h2>
+      <p>Ask for matcha and we stone-grind the leaf that morning. A bowl with a seasonal sweet is 1,200 yen.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="s5" aria-label="Stay for dusk">
+    <div class="frame">
+      <img class="layer" data-z="scene" src="assets/layers/s5-scene-3840.webp" alt="The valley at blue hour with village lights glowing under the cloud">
+      <img class="layer" data-z="mid" src="assets/layers/s5-mid-3840.webp" alt="">
+      <img class="layer" data-z="near" src="assets/layers/s5-near-3840.webp" alt="">
+    </div>
+    <div class="copy copy-s5">
+      <h2>Stay for the lights in the valley</h2>
+      <p>The last seating watches the village switch on beneath the cloud. Twelve seats, booked by the hour, Thursday to Monday.</p>
+      <div class="actions">
+        <button class="btn btn-solid" type="button" data-open="reserve">Reserve a seat</button>
+        <button class="btn btn-line" type="button" data-open="walk">Plan the walk</button>
+      </div>
+      <p class="fine">Kumo is a fictional tea house. Every image on this page was generated with Nano Banana 3 through the EvoLink API.</p>
+    </div>
+  </section>
+
+  <div id="doors" aria-hidden="true">
+    <div class="frame">
+      <img class="layer door door-left" src="assets/layers/door-left-3840.webp" alt="">
+      <img class="layer door door-right" src="assets/layers/door-right-3840.webp" alt="">
+    </div>
+  </div>
+</main>
+
+<div id="track" aria-hidden="true"></div>
+
+<dialog id="reserve" aria-labelledby="reserve-title">
+  <form method="dialog">
+    <h2 id="reserve-title">Reserve a seat</h2>
+    <p>Seatings run every hour from 6:00. The last one starts an hour before sunset.</p>
+    <label>Date <input type="date" name="date" required></label>
+    <label>Seating
+      <select name="slot">
+        <option>Dawn, 6:00</option><option>Morning, 9:00</option><option>Afternoon, 14:00</option><option>Last light, 16:30</option>
+      </select>
+    </label>
+    <label>Guests
+      <select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <div class="actions">
+      <button class="btn btn-solid" value="ok">Request the seat</button>
+      <button class="btn btn-line" value="cancel" formnovalidate>Close</button>
+    </div>
+    <p class="fine">Demo only. No booking is sent.</p>
+  </form>
+</dialog>
+
+<dialog id="walk" aria-labelledby="walk-title">
+  <form method="dialog">
+    <h2 id="walk-title">Plan the walk</h2>
+    <p>Take the morning bus to Kumo-shita, then follow the cedar path signposted from the stop. 312 steps, about forty minutes at an easy pace. There is a bench halfway, by the stone lantern.</p>
+    <p>Rain makes the moss slick. On wet days we send a car down at 8:00 and 13:00.</p>
+    <div class="actions"><button class="btn btn-solid" value="ok">Got it</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

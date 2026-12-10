@@ -1,0 +1,290 @@
+[
+  {
+    "task_id": "task-unified-1796868462-undnr5p9",
+    "out": "smoke_scene.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "1K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 17,
+    "usage": {
+      "usd": 0.035,
+      "text_input_tokens": 96,
+      "text_output_tokens": 577
+    },
+    "prompt": "Wide 16:9 photograph of a misty autumn mountain valley at dawn, a small wooden tea house on a ridge in the right third, calm pale sky across the upper-left half for text, simple dark-green slope in the bottom-left corner"
+  },
+  {
+    "task_id": "task-unified-1796868487-3nwyhlp9",
+    "out": "smoke_near.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "1K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 25,
+    "usage": {
+      "usd": 0.038,
+      "text_input_tokens": 89,
+      "text_output_tokens": 716
+    },
+    "prompt": "Transparent-background cutout: close overhanging red maple branches entering from the top-right corner and right edge only, 1 meter from the lens, same dawn light from the left as the reference scene; everything else fully transparent"
+  },
+  {
+    "task_id": "task-unified-1796868583-17do1b4b",
+    "out": "s2_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 36,
+    "usage": {
+      "usd": 0.112,
+      "text_input_tokens": 200,
+      "text_output_tokens": 1345
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 35mm documentary photograph in soft autumn dawn light, weathered cedar and moss, warm maple reds against cool blue-grey mist, gentle film grain of old moss-covered stone steps climbing through a tall cedar forest, the steps leading up and away toward a bright gap in the trees at the center-right, shafts of morning light through fog. Keep the left 45% of the frame a soft, fog-washed, low-detail glade of pale mist with only faint distant trunks so text reads cleanly from 12% to 62% height, and keep the bottom-left corner and the right edge understated so a separate stone lantern and a near cedar trunk can frame the view."
+  },
+  {
+    "task_id": "task-unified-1796868583-zz2rhzvc",
+    "out": "s1_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 37,
+    "usage": {
+      "usd": 0.108,
+      "text_input_tokens": 200,
+      "text_output_tokens": 808
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 35mm documentary photograph in soft autumn dawn light, weathered cedar and moss, warm maple reds against cool blue-grey mist, gentle film grain of a vast mountain valley filled with drifting morning cloud, layered blue ridges receding to a low horizon, and a small cedar-shingled tea house perched on a ridge at the right third, around 60% height. Keep the upper-center 55% of the frame an open, calm, pale peach dawn sky with no ridgeline above 52% height so a giant title reads cleanly, and keep the bottom-left edge and the top-right corner softly understated so separate foreground grass and maple boughs can frame the view."
+  },
+  {
+    "task_id": "task-unified-1796868620-opl8vdm0",
+    "out": "s3_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 26,
+    "usage": {
+      "usd": 0.109,
+      "text_input_tokens": 168,
+      "text_output_tokens": 969
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 35mm documentary photograph in soft autumn dawn light, weathered cedar and moss, warm maple reds against cool blue-grey mist, gentle film grain of a distant sunlit valley of terraced green tea fields curving across rolling hills, wisps of cloud in the folds, small tea pickers' paths. Keep the upper 45% a calm, open, pale blue morning sky with no hills above 48% height so text reads cleanly, and keep the outer margins plain so a separate tea-room window frame can surround the view."
+  },
+  {
+    "task_id": "task-unified-1796868620-0ncitolk",
+    "out": "s4_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 36,
+    "usage": {
+      "usd": 0.113,
+      "text_input_tokens": 190,
+      "text_output_tokens": 1567
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 35mm documentary photograph in soft autumn dawn light, weathered cedar and moss, warm maple reds against cool blue-grey mist, gentle film grain of a dim, calm corner of a traditional tea room: tatami floor, a plain dark clay plaster wall, warm side light falling from a paper window on the far left, a faint haze of steam. Keep the right 55% of the frame a smooth, dark, low-detail plaster wall in deep shadow so light text reads cleanly from 15% to 65% height, and keep the bottom-left corner understated so a separate iron kettle on a brazier can sit there."
+  },
+  {
+    "task_id": "task-unified-1796868646-5rejwids",
+    "out": "s5_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 36,
+    "usage": {
+      "usd": 0.113,
+      "text_input_tokens": 165,
+      "text_output_tokens": 1487
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 cinematic photograph at blue hour with gentle film grain, warm lantern-amber accents against deep indigo, of the same cloud-filled mountain valley at dusk, the first stars above and tiny warm village lights glowing far below in the folds of mist. Keep the upper-left 55% an open, calm, deep indigo sky with no ridgeline above 55% height so text reads cleanly, and keep the bottom edge and the top-right corner understated so a separate wooden veranda railing and maple boughs can frame the view."
+  },
+  {
+    "task_id": "task-unified-1796868747-yeojtc1v",
+    "out": "s5_scene_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 0,
+    "seconds": 26,
+    "usage": {
+      "usd": 0.109,
+      "text_input_tokens": 177,
+      "text_output_tokens": 992
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 cinematic photograph at blue hour with gentle film grain, warm lantern-amber accents against deep indigo, of a cloud-filled mountain valley at dusk seen from a high ridge, the first stars above and tiny warm village lights glowing far below in the folds of mist. No railings, no branches, no foreground objects of any kind. Keep the upper-left 55% an open, calm, deep indigo sky with no ridgeline above 55% height so text reads cleanly, and keep the bottom edge and top-right corner plain and dark so separate foreground layers can frame the view."
+  },
+  {
+    "task_id": "task-unified-1796868772-9euqq0xe",
+    "out": "s1_mid_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 46,
+    "usage": {
+      "usd": 0.11,
+      "text_input_tokens": 191,
+      "text_output_tokens": 838
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a close foreground rocky outcrop covered in silver pampas grass and russet ferns, resting believably off the bottom-left corner and bleeding off the bottom and left edges of the 16:9 frame, its top silhouette rising to about 58% height at the far left and tapering down to the bottom edge by 55% width, so the right half and the upper 55% stay completely empty and transparent. Realistic perspective and contact shadows. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796868797-i589jqsw",
+    "out": "s1_near_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 46,
+    "usage": {
+      "usd": 0.111,
+      "text_input_tokens": 164,
+      "text_output_tokens": 962
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a very close, slightly out-of-focus maple branch with deep red leaves entering only from the top-left corner, bleeding off the top and left edges and covering no more than the top-left 28% width and 26% height of the 16:9 frame, leaving everything else completely empty and transparent. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796868850-5okftihg",
+    "out": "s2_mid_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 58,
+    "usage": {
+      "usd": 0.115,
+      "text_input_tokens": 168,
+      "text_output_tokens": 1621
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a low bank of lush ferns and moss-covered stones along the bottom edge of the 16:9 frame from the left edge to 55% width, bleeding off the bottom and left edges, its top silhouette staying strictly below 80% height, so the upper 80% stays completely empty and transparent. Realistic perspective and contact shadows. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796868875-xl4ijcjw",
+    "out": "s2_near_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 48,
+    "usage": {
+      "usd": 0.111,
+      "text_input_tokens": 159,
+      "text_output_tokens": 961
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: one massive, very close cedar trunk with deep furrowed bark standing along the right edge of the 16:9 frame, running continuously from the very top edge to the very bottom edge and occupying only the rightmost 15% of the width, leaving the left 85% completely empty and transparent. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796868936-0spb3vy6",
+    "out": "s23_doors_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "opaque",
+    "refs": 1,
+    "seconds": 45,
+    "usage": {
+      "usd": 0.115,
+      "text_input_tokens": 132,
+      "text_output_tokens": 1644
+    },
+    "prompt": "Full-frame edge-to-edge 16:9 photograph, seen from inside a traditional tea room in soft morning light: a pair of closed shoji sliding doors filling the whole frame edge to edge, thin dark cedar lattice over warm glowing washi paper with soft daylight behind it, the two doors meeting in a clean vertical seam exactly at the horizontal center. Flat frontal view, no floor, no ceiling, no other objects."
+  },
+  {
+    "task_id": "task-unified-1796868947-nnqjsidf",
+    "out": "s3_mid_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 46,
+    "usage": {
+      "usd": 0.115,
+      "text_input_tokens": 170,
+      "text_output_tokens": 1618
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a full-frame 16:9 view from inside a dim traditional tea room: dark cedar posts and beams, a low ceiling edge along the top, tatami along the bottom, with one large open window in the center spanning from 16% to 84% width and 8% to 70% height rendered completely empty and transparent so a separate distant valley shows cleanly through it. Crisp edges, dark interior shadows, no white rim light, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796869002-7ai68ur9",
+    "out": "s3_near_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 46,
+    "usage": {
+      "usd": 0.117,
+      "text_input_tokens": 179,
+      "text_output_tokens": 1808
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a close foreground low dark wooden tea table edge running along the bottom of the 16:9 frame, with a hand-thrown ceramic tea bowl of green tea and a small cast-iron kettle near the right, bleeding off the bottom edge, everything staying strictly below 74% height so the upper 74% stays completely empty and transparent. Warm indoor light from the window behind, realistic contact shadows. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796869009-ci3uo76d",
+    "out": "s4_mid_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 46,
+    "usage": {
+      "usd": 0.116,
+      "text_input_tokens": 180,
+      "text_output_tokens": 1711
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a close foreground wide hand-thrown ceramic tea bowl of freshly whisked bright green matcha with fine foam, resting on a low dark wooden tray at the bottom-right of the 16:9 frame and bleeding off the bottom edge, everything staying strictly below 70% height and right of 45% width so the rest stays completely empty and transparent. Warm side light from the left, realistic contact shadows. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796869141-gnf31usa",
+    "out": "s5_near_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 39,
+    "usage": {
+      "usd": 0.109,
+      "text_input_tokens": 168,
+      "text_output_tokens": 751
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: very close dark silhouetted maple boughs with a few deep red leaves catching faint lantern light, entering only from the top-right corner and bleeding off the top and right edges, covering no more than the top-right 30% width and 34% height of the 16:9 frame, leaving everything else completely empty and transparent. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  },
+  {
+    "task_id": "task-unified-1796869126-qwlcl8wn",
+    "out": "s5_mid_raw.png",
+    "model": "gemini-nano-banana-3",
+    "quality": "4K",
+    "size": "16:9",
+    "background": "transparent",
+    "refs": 1,
+    "seconds": 58,
+    "usage": {
+      "usd": 0.118,
+      "text_input_tokens": 185,
+      "text_output_tokens": 1955
+    },
+    "prompt": "Matching the exact camera elevation angle, real-world physical scale, directional light, color temperature, and atmospheric haze of the reference image: a close foreground weathered wooden veranda railing and the edge of the veranda floor running along the bottom of the 16:9 frame from the left edge to the right edge, with one glowing paper lantern on a short post near the right, bleeding off the bottom edge, everything staying strictly below 76% height so the upper 76% stays completely empty and transparent. Warm lantern glow on nearby wood only, deep blue-hour shadows. Crisp natural silhouette, dark ambient shadows, no white rim light, isolated on a completely transparent background, RGBA PNG."
+  }
+]
