@@ -5,6 +5,8 @@ A five-scene 4K parallax site built end to end by Claude Code with the [`nano-ba
 - `site/`: the finished static site (`index.html`, `styles.css`, `app.js`, 16 WebP layers, self-hosted fonts). 9.3 MB, no runtime API calls.
 - `generation-ledger.json`: all 18 generation calls with prompt, task ID, size, background mode, time, and billed cost.
 
+Promo film made from this example: [promo-34s-720p.mp4](../../assets/showcase/parallax/promo-34s-720p.mp4) (34 s). The "Under 10¢ a screen" shot in it is a separate 1K two-layer test screen ($0.073 billed), not one of the 4K Kumo scenes.
+
 ## View it locally
 
 ```bash

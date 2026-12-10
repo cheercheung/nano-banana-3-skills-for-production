@@ -18,6 +18,8 @@ Each folder holds:
 
 `generation-ledger.json` lists all 60 calls (including the 3-call smoke test and the simulated upload) with prompt, task ID, size, background mode, time and billed cost. Total: $3.47.
 
+Promo film made from these characters: [promo-33s-720p.mp4](../../assets/showcase/live2d/promo-33s-720p.mp4) (33 s). It follows Shiori from the café image to the browser; the "$0.74 for the whole character" shot is her 13 calls above, not counting the $0.05 simulated upload. The four-character shot uses all four folders.
+
 ## View it
 
 Open any `index.html` directly in a browser, or serve the folder:

@@ -68,6 +68,14 @@ More skills will be added here as they pass a full production run.
 
 ### Parallax website: Kumo Tea House (fictional)
 
+**Promo film (34 s):** one image goes into Claude Code, the skill generates transparent layers with Nano Banana 3, and the finished site scrolls.
+
+<p align="center">
+  <a href="assets/showcase/parallax/promo-34s-720p.mp4"><img src="assets/showcase/parallax/promo-poster.jpg" alt="Promo film for the Nano Banana 3 Parallax Skill: title card over the Kumo Tea House cover. Click to play the 34-second video" width="100%" /></a>
+</p>
+
+<p align="center"><a href="assets/showcase/parallax/promo-34s-720p.mp4">▶ Watch the 34-second promo film (MP4)</a></p>
+
 <p align="center">
   <img src="assets/showcase/parallax/demo.gif" alt="Scrolling through a 4K parallax website built with Nano Banana 3: a mountain tea house cover, a cedar path, shoji doors opening into a tea room" width="100%" />
 </p>
@@ -92,6 +100,14 @@ More skills will be added here as they pass a full production run.
 </table>
 
 ### Live2D-style characters: one image or one sentence
+
+**Promo film (33 s):** a café illustration goes into Claude Code, the skill splits it into 11 transparent layers with Nano Banana 3, and the character comes alive in the browser.
+
+<p align="center">
+  <a href="assets/showcase/live2d/promo-33s-720p.mp4"><img src="assets/showcase/live2d/promo-poster.jpg" alt="Promo film for the Nano Banana 3 Live2D Skill: the title 'One-click Live2D-style characters' next to Shiori in a mustard cardigan and beret. Click to play the 33-second video" width="100%" /></a>
+</p>
+
+<p align="center"><a href="assets/showcase/live2d/promo-33s-720p.mp4">▶ Watch the 33-second promo film (MP4)</a></p>
 
 <p align="center">
   <img src="assets/showcase/live2d/demo.gif" alt="A twin-tailed anime schoolgirl generated with Nano Banana 3 follows the mouse, hops when clicked and switches expressions in the browser" width="49%" />
