@@ -1,5 +1,13 @@
 # Nano Banana 3 Skills for Production
 
+> [!IMPORTANT]
+> **These skills now live in [Awesome Nano Banana 3](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-prompt-library#agent-skills)**, next to 450+ community cases. Install from there:
+>
+> ```bash
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-parallax
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d
+> ```
+
 <p align="center">
   <strong>Agent skills that turn Nano Banana 3 into finished, shippable work. One EvoLink API key, no Gemini setup.</strong>
 </p>
