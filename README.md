@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="Apache 2.0 License"></a>
-  <a href="https://github.com/cheercheung/nano-banana-3-skills-for-production/stargazers"><img src="https://img.shields.io/github/stars/cheercheung/nano-banana-3-skills-for-production?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/cheercheung/nano-banana-3-skills-for-production"><img src="https://img.shields.io/github/stars/cheercheung/nano-banana-3-skills-for-production?style=flat" alt="GitHub stars"></a>
   <a href="https://github.com/cheercheung/nano-banana-3-skills-for-production/commits/main/"><img src="https://img.shields.io/github/last-commit/cheercheung/nano-banana-3-skills-for-production" alt="Last commit"></a>
 </p>
 
