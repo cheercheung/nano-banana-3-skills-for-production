@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key. First skill: 4K scroll-driven parallax websites.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "nano-banana-3-skills",
       "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key. First skill: 4K scroll-driven parallax websites.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./"
     }
   ]

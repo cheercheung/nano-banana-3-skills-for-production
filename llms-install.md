@@ -6,21 +6,21 @@ You are an AI agent. Follow these steps to install a skill from this repository.
 
 | Skill | Use it when the user asks for |
 |-------|-------------------------------|
-| `nano-banana-parallax-evolink` | a parallax website, scroll-driven 2.5D microsite, scrollytelling page, or layered visual story |
+| `nano-banana-parallax` | a parallax website, scroll-driven 2.5D microsite, scrollytelling page, or layered visual story |
 
 ## Step 2: Install
 
 Preferred (works for most agents):
 
 ```bash
-npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax-evolink
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax
 ```
 
 If that is unavailable, copy the folder into your skills directory:
 
 ```bash
 git clone --depth 1 https://github.com/cheercheung/nano-banana-3-skills-for-production.git /tmp/nb3-skills
-cp -R /tmp/nb3-skills/skills/nano-banana-parallax-evolink {SKILLS_DIR}/
+cp -R /tmp/nb3-skills/skills/nano-banana-parallax {SKILLS_DIR}/
 ```
 
 Replace `{SKILLS_DIR}` with your skills directory:
@@ -38,12 +38,12 @@ Replace `{SKILLS_DIR}` with your skills directory:
 Requires Node.js 22 or newer and `curl`.
 
 ```bash
-cd {SKILLS_DIR}/nano-banana-parallax-evolink/scripts
+cd {SKILLS_DIR}/nano-banana-parallax/scripts
 npm install
 npx playwright install chromium
 ```
 
-## Step 4: Set the API key
+## Step 4: Set the API key (or use EvoLink MCP)
 
 Check whether a key is already available:
 
@@ -57,18 +57,20 @@ If it is missing, ask the user for their EvoLink API key. They can create one at
 export EVOLINK_API_KEY=their_key_here
 ```
 
-or ask the user to put `EVOLINK_API_KEY=...` in a `.env` file outside the repository and run the scripts with `node --env-file=<path-to-.env>`. Never print the key, write it into source files, or commit it.
+or ask the user to copy `{SKILLS_DIR}/nano-banana-parallax/.env.example` to a `.env` file outside the repository and run the scripts with `node --env-file=<path-to-.env>`. Never print the key, write it into source files, or commit it.
+
+If the user has no key but the EvoLink MCP server (`https://mcp.evolink.ai/mcp`) is connected to you, skip the key: generate images with the MCP tools as described in the skill's API Key section.
 
 ## Step 5: Load the skill
 
-Read `{SKILLS_DIR}/nano-banana-parallax-evolink/SKILL.md` and follow its workflow. Image generation is billed to the user's EvoLink account (about $0.11 per 4K image, about $0.035 per 1K image), so confirm a budget before generating and draft at 1K when the user has not asked for 4K.
+Read `{SKILLS_DIR}/nano-banana-parallax/SKILL.md` and follow its workflow. Image generation is billed to the user's EvoLink account (about $0.11 per 4K image, about $0.035 per 1K image), so confirm a budget before generating and draft at 1K when the user has not asked for 4K.
 
 ## Step 6: Verify
 
 Run one cheap call to confirm the key and wiring:
 
 ```bash
-node {SKILLS_DIR}/nano-banana-parallax-evolink/scripts/layer_pipeline.mjs generate \
+node {SKILLS_DIR}/nano-banana-parallax/scripts/layer_pipeline.mjs generate \
   --size 1K --background opaque \
   --prompt "A wide 16:9 photograph of a misty mountain valley at dawn" \
   --out work/smoke.png

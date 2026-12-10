@@ -1,6 +1,6 @@
 # Example: Kumo Tea House parallax website
 
-A five-scene 4K parallax site built end to end by Claude Code with the [`nano-banana-parallax-evolink`](../../skills/nano-banana-parallax-evolink/) skill. Kumo Tea House is a fictional brand; every image was generated with Nano Banana 3 through the EvoLink API.
+A five-scene 4K parallax site built end to end by Claude Code with the [`nano-banana-parallax`](../../skills/nano-banana-parallax/) skill. Kumo Tea House is a fictional brand; every image was generated with Nano Banana 3 through the EvoLink API.
 
 - `site/`: the finished static site (`index.html`, `styles.css`, `app.js`, 16 WebP layers, self-hosted fonts). 9.3 MB, no runtime API calls.
 - `generation-ledger.json`: all 18 generation calls with prompt, task ID, size, background mode, time, and billed cost.

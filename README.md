@@ -51,13 +51,13 @@
 
 **Nano Banana 3 Skills for Production** is a growing set of agent skills for [Claude Code](https://github.com/anthropics/claude-code), Codex, Cursor, and other agents that read `SKILL.md`. Each skill takes one thing Nano Banana 3 is good at and carries it all the way to a deliverable: planned, generated, assembled, and checked.
 
-Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills), so you need one `EVOLINK_API_KEY` and nothing else. Every skill in this repo was run end to end before it was published, and the run's outputs, prompts, and costs are in [`examples/`](examples/).
+Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills), so you need one `EVOLINK_API_KEY` (or the EvoLink MCP server) and nothing else. Every skill in this repo was run end to end before it was published, and the run's outputs, prompts, and costs are in [`examples/`](examples/).
 
 ## Skills
 
 | Skill | What you get | Nano Banana 3 features used | Status |
 |-------|--------------|-----------------------------|--------|
-| [**nano-banana-parallax-evolink**](skills/nano-banana-parallax-evolink/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
+| [**nano-banana-parallax**](skills/nano-banana-parallax/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
 
 More skills will be added here as they pass a full production run.
 
@@ -104,7 +104,7 @@ More skills will be added here as they pass a full production run.
 ### Any agent ([skills CLI](https://skills.sh))
 
 ```bash
-npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax-evolink
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax
 ```
 
 ### Codex
@@ -124,7 +124,7 @@ codex plugin add nano-banana-3-skills@nano-banana-3-skills
 
 ```bash
 git clone https://github.com/cheercheung/nano-banana-3-skills-for-production.git
-cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax-evolink ~/.claude/skills/
+cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax ~/.claude/skills/
 ```
 
 Use your agent's skills folder in place of `~/.claude/skills/` (for example `~/.agents/skills/` or a project's `.claude/skills/`).
@@ -132,7 +132,7 @@ Use your agent's skills folder in place of `~/.claude/skills/` (for example `~/.
 ### One-time setup for the parallax skill
 
 ```bash
-cd <skills-folder>/nano-banana-parallax-evolink/scripts
+cd <skills-folder>/nano-banana-parallax/scripts
 npm install
 npx playwright install chromium
 ```
@@ -150,7 +150,9 @@ Your agent usually runs this itself the first time it uses the skill.
 export EVOLINK_API_KEY=your_key_here
 ```
 
-Or keep it in a `.env` file outside your repository and run the scripts with `node --env-file=.env`. Never commit the key. The finished websites make no API calls and contain no keys.
+Or copy the skill's [`.env.example`](skills/nano-banana-parallax/.env.example) to a `.env` file outside your repository and run the scripts with `node --env-file=.env`. Never commit the key. The finished websites make no API calls and contain no keys.
+
+**No key? Use EvoLink MCP.** Connect `https://mcp.evolink.ai/mcp` to your agent (browser sign-in, no key to copy) and the agent generates the images with the MCP tools instead; everything after generation runs locally.
 
 Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-manual/image-series/nanobanana-3/nanobanana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills)
 
@@ -160,7 +162,7 @@ Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-ma
 
 Ask your agent in plain language:
 
-> Use nano-banana-parallax-evolink to build a scroll-driven parallax website for a seaside coffee bar. Five scenes, 35mm film look, with a menu dialog and a booking dialog. Draft the compositions at 1K first.
+> Use nano-banana-parallax to build a scroll-driven parallax website for a seaside coffee bar. Five scenes, 35mm film look, with a menu dialog and a booking dialog. Draft the compositions at 1K first.
 
 The agent then:
 
@@ -206,7 +208,7 @@ nano-banana-3-skills-for-production/
 ├── .codex-plugin/  .cursor-plugin/      # Codex and Cursor plugin manifests
 ├── .agents/plugins/marketplace.json
 ├── skills/
-│   └── nano-banana-parallax-evolink/
+│   └── nano-banana-parallax/
 │       ├── SKILL.md                     # the workflow the agent follows
 │       ├── references/                  # prompt recipes, evaluation scenarios
 │       └── scripts/                     # layer_pipeline.mjs, qa_capture.mjs
@@ -221,7 +223,7 @@ nano-banana-3-skills-for-production/
 
 | Symptom | Fix |
 |---------|-----|
-| `Missing EVOLINK_API_KEY` | Export the key, or run with `node --env-file=.env`. |
+| `Missing EVOLINK_API_KEY` | Export the key, run with `node --env-file=.env`, or connect the EvoLink MCP server. |
 | `HTTP 401` or `HTTP 403` | The key is wrong, revoked, or has no access to `gemini-nano-banana-3`. Check it on EvoLink. |
 | `HTTP 402 insufficient_quota` | Top up your EvoLink balance. |
 | `Reference upload failed` | `curl` must be on your `PATH`; the upload goes to EvoLink file storage. |
@@ -247,7 +249,7 @@ nano-banana-3-skills-for-production/
 
 Licensed under the [Apache License 2.0](LICENSE).
 
-`nano-banana-parallax-evolink` is adapted from Google's [`nano-banana-parallax`](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) skill in [google-gemini/demolab](https://github.com/google-gemini/demolab), also Apache-2.0. The only functional change is the image-generation step, which calls the EvoLink API instead of `@google/genai`; see [NOTICE](NOTICE) for the full list of changes. This project is not affiliated with or endorsed by Google.
+`nano-banana-parallax` is adapted from Google's [`nano-banana-parallax`](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) skill in [google-gemini/demolab](https://github.com/google-gemini/demolab), also Apache-2.0. The only functional change is the image-generation step, which calls the EvoLink API instead of `@google/genai`; see [NOTICE](NOTICE) for the full list of changes. This project is not affiliated with or endorsed by Google.
 
 Kumo Tea House is a fictional brand. Every image in the example and showcase was generated with Nano Banana 3 through the EvoLink API.
 

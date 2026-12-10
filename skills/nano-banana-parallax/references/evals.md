@@ -1,6 +1,6 @@
 # Evaluation scenarios
 
-Use these to check the EvoLink edition end to end. Each one must pass with only
+Use these to check the skill end to end. Each one must pass with only
 `EVOLINK_API_KEY` set (no `GEMINI_API_KEY` / `GOOGLE_API_KEY` in the shell).
 
 ### Scenario 1: Key and wiring smoke test

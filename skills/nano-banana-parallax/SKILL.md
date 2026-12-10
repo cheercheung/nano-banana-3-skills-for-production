@@ -1,27 +1,26 @@
 ---
-name: nano-banana-parallax-evolink
+name: nano-banana-parallax
 description: >-
   Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites with
-  Nano Banana 3 on an EvoLink API key: native transparent foreground layers, a
-  Node.js + sharp RGBA pipeline, and Playwright pixel-contrast QA. Adapted from
-  Google's nano-banana-parallax (Apache-2.0) with only the image-generation step
-  moved from the Gemini API to EvoLink. Use when creating a parallax website,
-  scrollytelling microsite, immersive 2.5D landing page, or layered visual story.
+  Nano Banana 3's native transparency, a Node.js + sharp RGBA pipeline, and
+  Playwright pixel-contrast QA. Images are generated through EvoLink (API key or
+  EvoLink MCP). Use when creating a parallax website, scrollytelling microsite,
+  immersive 2.5D landing page, or layered visual story.
 homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
 license: Apache-2.0
 metadata:
   author: Google Gemini (original); EvoLink (image-generation adapter)
   origin: https://github.com/google-gemini/demolab/tree/482f4ef/skills/nano-banana-parallax
-  version: "1.0.0-evolink.1"
+  version: "1.1.0"
 ---
 
-# Nano Banana Parallax (EvoLink edition)
+# Nano Banana Parallax
 
-Fork of Google's `nano-banana-parallax` skill (Apache-2.0, see `LICENSE` and
-`NOTICE`). The only functional change: `layer_pipeline.mjs generate` calls the
-EvoLink image API with an `EVOLINK_API_KEY` instead of `@google/genai`. Every
-CLI flag, prompt recipe, and QA step below is unchanged. Acceptance scenarios
-for this fork live in [evals](references/evals.md).
+Adapted from Google's `nano-banana-parallax` skill (Apache-2.0, see `LICENSE`
+and `NOTICE`). Images are generated through EvoLink: set `EVOLINK_API_KEY` (see
+`.env.example`) or connect the EvoLink MCP server. Every CLI flag, prompt
+recipe, and QA step below matches the original. Acceptance scenarios live in
+[evals](references/evals.md).
 
 Follow this five-stage workflow to plan, generate, engineer, and verify a
 self-contained `4K` (`3840 x 2160`) scroll-driven parallax site.
@@ -202,13 +201,22 @@ asset-generation time (the shipped static site makes zero runtime API calls and
 contains no keys):
 
 -   **Environment variable:** Export `EVOLINK_API_KEY` (create one at
-    `https://evolink.ai`), with optional `EVOLINK_IMAGE_MODEL` (defaults to
+    `https://evolink.ai`; template in `{skill_dir}/.env.example`), with optional `EVOLINK_IMAGE_MODEL` (defaults to
     `gemini-nano-banana-3`). If you store your key in a local `.env` file outside
     the repository, pass
     `node --env-file=.env {skill_dir}/scripts/layer_pipeline.mjs ...`. Keep keys
     out of source code, CLI flags, repositories, and `dist/`. If no key is set,
-    ask the user to export one before generating. `curl` must be on `PATH`
-    (used to upload `--ref` images).
+    ask the user to export one or to connect the EvoLink MCP server before
+    generating. `curl` must be on `PATH` (used to upload `--ref` images).
+-   **EvoLink MCP instead of a key:** If no key is set but the EvoLink MCP
+    server (`https://mcp.evolink.ai/mcp`, browser OAuth) is connected, generate
+    each image with its tools instead of `layer_pipeline.mjs generate`: read the
+    `gemini-nano-banana-3` inputs with `get_model`, upload each local reference
+    with `upload_file`, call `estimate_cost` and get the user's approval, then
+    `generate_image` with the same `size`, `quality`, `background`, prompt, and
+    reference URLs, poll `get_task`, and download the result to the planned
+    `work/sN_*_raw.png` path. Every later step (`export-base`, `clean-rgba`,
+    `inspect-alpha`, QA) runs locally and needs no key.
 -   **Flag mapping:** `--ratio` -> `size`, `--size` -> `quality` (`1K`, `2K`,
     `4K`, `8K`), `--background` -> `background`, `--thinking minimal|medium|high`
     -> `model_params.thinking_level` `min|medium|high`. Each local `--ref` is
