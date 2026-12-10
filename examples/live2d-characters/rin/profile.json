@@ -1,0 +1,10 @@
+{
+  "tier": "lite",
+  "name": { "zh": "铃", "en": "Rin", "ja": "りん" },
+  "intro": {
+    "zh": "精简档示例：7 层、约 0.4 美元就能动起来。",
+    "en": "Lite-tier sample: seven layers, about forty cents of generation.",
+    "ja": "ライト版サンプル：7 レイヤー、生成費およそ 0.4 ドル。"
+  },
+  "faceBox": { "cx": 0.5, "cy": 0.22, "w": 0.5 }
+}

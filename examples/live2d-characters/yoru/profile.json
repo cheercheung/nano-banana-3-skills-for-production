@@ -1,0 +1,31 @@
+{
+  "tier": "standard",
+  "name": {
+    "zh": "夜",
+    "en": "Yoru",
+    "ja": "ヨル"
+  },
+  "intro": {
+    "zh": "总是睡不醒的耳机少年，耳机里循环着同一首低保真。",
+    "en": "A permanently sleepy boy whose headphones loop the same lo-fi track all day.",
+    "ja": "いつも眠そうなヘッドホン少年。耳元では同じローファイが一日中ループしている。"
+  },
+  "baseline": {
+    "skin": "fair cool-neutral skin with very light blush, cel shaded",
+    "jaw": "thin dark-grey lineart along the jaw, same weight as the reference"
+  },
+  "extras": [
+    {
+      "id": "headphones",
+      "role": "accessory_head",
+      "z": "above_front_hair",
+      "removeHint": "the white cat-ear headphones (headband, cat ears and both ear cups); paint the hair and ears that were under them",
+      "prompt": "Extract ONLY the white cat-ear headphones: the headband with the two cat-ear shapes and both ear cups. Remove the head, face, hair, hoodie and background. Amodally complete any part of the headband hidden behind hair strands."
+    }
+  ],
+  "faceBox": {
+    "cx": 0.5,
+    "cy": 0.21,
+    "w": 0.5
+  }
+}

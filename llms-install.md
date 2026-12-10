@@ -7,6 +7,9 @@ You are an AI agent. Follow these steps to install a skill from this repository.
 | Skill | Use it when the user asks for |
 |-------|-------------------------------|
 | `nano-banana-parallax` | a parallax website, scroll-driven 2.5D microsite, scrollytelling page, or layered visual story |
+| `nano-banana-live2d` | a Live2D-style model, an animated version of a character illustration, a VTuber-style web avatar, or a moving character from a one-line idea |
+
+The steps below use `nano-banana-parallax`; for the Live2D skill, replace it with `nano-banana-live2d` everywhere.
 
 ## Step 2: Install
 
@@ -59,11 +62,15 @@ export EVOLINK_API_KEY=their_key_here
 
 or ask the user to copy `{SKILLS_DIR}/nano-banana-parallax/.env.example` to a `.env` file outside the repository and run the scripts with `node --env-file=<path-to-.env>`. Never print the key, write it into source files, or commit it.
 
+`nano-banana-live2d` needs the API key (the MCP route below applies to `nano-banana-parallax` only).
+
 If the user has no key but the EvoLink MCP server (`https://mcp.evolink.ai/mcp`) is connected to you, skip the key: generate images with the MCP tools as described in the skill's API Key section.
 
 ## Step 5: Load the skill
 
 Read `{SKILLS_DIR}/nano-banana-parallax/SKILL.md` and follow its workflow. Image generation is billed to the user's EvoLink account (about $0.11 per 4K image, about $0.035 per 1K image), so confirm a budget before generating and draft at 1K when the user has not asked for 4K.
+
+For `nano-banana-live2d`: a standard character costs about $0.75 (12 to 13 images at 2K), a lite one about $0.49. Confirm the tier and budget first; the `layers` command takes `--budget`.
 
 ## Step 6: Verify
 
@@ -77,3 +84,14 @@ node {SKILLS_DIR}/nano-banana-parallax/scripts/layer_pipeline.mjs generate \
 ```
 
 Success prints `Saved generated image -> work/smoke.png` and appends a line to `work/evolink-tasks.jsonl`.
+
+For `nano-banana-live2d`, the equivalent check is:
+
+```bash
+node --env-file=<path-to-.env> {SKILLS_DIR}/nano-banana-live2d/scripts/live2d_pipeline.mjs generate \
+  --size 1K --background opaque \
+  --prompt "Original anime character, front-facing upper body, flat light grey background" \
+  --out smoke/master.png
+```
+
+Success prints `saved smoke/master.png` with the size and cost, and appends a line to `smoke/evolink-tasks.jsonl`.

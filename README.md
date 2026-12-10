@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://evolink.ai/signup?utm_source=github&utm_medium=banner&utm_campaign=nano-banana-3-skills">
-    <img src="assets/banner.jpg" alt="Nano Banana 3 Skills for Production: agent skills for 4K parallax websites, running on an EvoLink API key" width="100%" />
+    <img src="assets/banner.jpg" alt="Nano Banana 3 Skills for Production: agent skills for 4K parallax websites and Live2D-style characters, running on an EvoLink API key" width="100%" />
   </a>
 </p>
 
@@ -58,6 +58,7 @@ Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_
 | Skill | What you get | Nano Banana 3 features used | Status |
 |-------|--------------|-----------------------------|--------|
 | [**nano-banana-parallax**](skills/nano-banana-parallax/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
+| [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.6 MB HTML file with mouse follow, blinking, lip movement, hair physics, 7 expressions, layer breakdown view, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
 
 More skills will be added here as they pass a full production run.
 
@@ -90,6 +91,32 @@ More skills will be added here as they pass a full production run.
   </tr>
 </table>
 
+### Live2D-style characters: one image or one sentence
+
+<p align="center">
+  <img src="assets/showcase/live2d/demo.gif" alt="A twin-tailed anime schoolgirl generated with Nano Banana 3 follows the mouse, hops when clicked and switches expressions in the browser" width="49%" />
+  <img src="assets/showcase/live2d/layer-breakdown.gif" alt="The same character pulled apart into its layers: back hair, hair tails, body, face base, eye whites, irises, closed eyes, brows, mouths and front hair, with mesh wireframes" width="49%" />
+</p>
+
+<p align="center"><a href="assets/showcase/live2d/demo-30s-720p.mp4">Full 30-second demo (MP4)</a> · <a href="examples/live2d-characters/">All four characters, prompts and costs</a></p>
+
+**From an uploaded image:** Nano Banana 3 redraws it as a front-facing reference, splits it into 11 registered transparent layers plus a silhouette, and the skill packs them into one HTML file.
+
+<p align="center">
+  <img src="assets/showcase/live2d/image-to-character.jpg" alt="A café illustration, the normalized front-facing reference, the 12 generated layers, and the live layer breakdown in the finished page" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/showcase/live2d/four-characters.jpg" alt="Four generated characters: from a Chinese idea, from a Japanese idea, from an uploaded image, and a lite seven-layer version" width="100%" />
+</p>
+
+<table>
+  <tr>
+    <td><img src="assets/showcase/live2d/turn-matrix.jpg" alt="The character turning its head in nine directions with 2.5D parallax between face, hair and back hair" /></td>
+    <td><img src="assets/showcase/live2d/expressions.jpg" alt="Seven expressions: neutral, smile, wink, surprised, sleepy, angry, shy" /></td>
+  </tr>
+</table>
+
 ---
 
 ## Installation
@@ -105,6 +132,7 @@ More skills will be added here as they pass a full production run.
 
 ```bash
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-live2d
 ```
 
 ### Codex
@@ -125,17 +153,20 @@ codex plugin add nano-banana-3-skills@nano-banana-3-skills
 ```bash
 git clone https://github.com/cheercheung/nano-banana-3-skills-for-production.git
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax ~/.claude/skills/
+cp -R nano-banana-3-skills-for-production/skills/nano-banana-live2d ~/.claude/skills/
 ```
 
 Use your agent's skills folder in place of `~/.claude/skills/` (for example `~/.agents/skills/` or a project's `.claude/skills/`).
 
-### One-time setup for the parallax skill
+### One-time setup for each skill
 
 ```bash
-cd <skills-folder>/nano-banana-parallax/scripts
+cd <skills-folder>/<skill-name>/scripts      # nano-banana-parallax or nano-banana-live2d
 npm install
 npx playwright install chromium
 ```
+
+The Live2D skill also uses `ffmpeg` for its demo video (optional).
 
 Your agent usually runs this itself the first time it uses the skill.
 
@@ -152,7 +183,7 @@ export EVOLINK_API_KEY=your_key_here
 
 Or copy the skill's [`.env.example`](skills/nano-banana-parallax/.env.example) to a `.env` file outside your repository and run the scripts with `node --env-file=.env`. Never commit the key. The finished websites make no API calls and contain no keys.
 
-**No key? Use EvoLink MCP.** Connect `https://mcp.evolink.ai/mcp` to your agent (browser sign-in, no key to copy) and the agent generates the images with the MCP tools instead; everything after generation runs locally.
+**No key? Use EvoLink MCP.** Connect `https://mcp.evolink.ai/mcp` to your agent (browser sign-in, no key to copy) and the agent generates the images with the MCP tools instead; everything after generation runs locally. (MCP is supported by `nano-banana-parallax`; `nano-banana-live2d` currently needs the API key, because its pipeline submits a dozen layers in parallel with a budget cap.)
 
 Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-manual/image-series/nanobanana-3/nanobanana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills)
 
@@ -173,6 +204,12 @@ The agent then:
 5. Captures 1440x900, 1366x768, mobile, reduced-motion, and transition frames with Playwright, checks text contrast pixel by pixel, and fixes until everything passes.
 6. Hands you a clean static folder you can deploy anywhere.
 
+For a Live2D-style character:
+
+> Use nano-banana-live2d to turn this idea into an interactive character: "a sleepy boy with cat-ear headphones and an oversized lilac hoodie". Standard tier, headphones as a separate part.
+
+or attach an illustration and say "make this character move". The agent generates a front-facing master (or normalizes your image), splits it into layers on Nano Banana 3, audits registration, builds `dist/index.html`, and checks it in a browser in all three languages.
+
 Tips:
 
 - **Draft at 1K, ship at 4K.** A 1K draft costs about $0.035 per image.
@@ -192,6 +229,14 @@ Measured on the [Kumo Tea House example](examples/parallax-kumo-tea-house/) (Evo
 | 4K transparent layers and transition doors | 10 | $1.137 | 48 s |
 | **Total** | **18** | **$1.874** | 12 minutes wall time, 2 in parallel |
 
+Measured on the [Live2D characters example](examples/live2d-characters/) (2K images):
+
+| | Calls | Billed | Time |
+|---|---|---|---|
+| Standard character (master, silhouette, 10 parts, 0 to 1 extras) | 12 to 13 | $0.74 to $0.78 | about 100 s of generation, 4 in parallel |
+| Lite character (7 parts) | 9 | about $0.49 | about 55 s |
+| Normalizing an uploaded image | +1 | +$0.06 | +35 s |
+
 A 4K image bills at about $0.11: the 4K image price plus thinking tokens, plus about $0.002 for each reference image. Every call is logged to `evolink-tasks.jsonl` next to its output so you can audit the run. Prices change; check your EvoLink dashboard.
 
 ---
@@ -208,12 +253,18 @@ nano-banana-3-skills-for-production/
 ├── .codex-plugin/  .cursor-plugin/      # Codex and Cursor plugin manifests
 ├── .agents/plugins/marketplace.json
 ├── skills/
-│   └── nano-banana-parallax/
-│       ├── SKILL.md                     # the workflow the agent follows
-│       ├── references/                  # prompt recipes, evaluation scenarios
-│       └── scripts/                     # layer_pipeline.mjs, qa_capture.mjs
+│   ├── nano-banana-parallax/
+│   │   ├── SKILL.md                     # the workflow the agent follows
+│   │   ├── references/                  # prompt recipes, evaluation scenarios
+│   │   └── scripts/                     # layer_pipeline.mjs, qa_capture.mjs
+│   └── nano-banana-live2d/
+│       ├── SKILL.md
+│       ├── references/                  # layer prompts, runtime, QA, evaluations
+│       ├── scripts/                     # live2d_pipeline.mjs, qa_capture.mjs
+│       └── assets/viewer/               # WebGL runtime, UI template, zh/en/ja strings
 ├── examples/
-│   └── parallax-kumo-tea-house/         # finished site, prompts, cost ledger
+│   ├── parallax-kumo-tea-house/         # finished site, prompts, cost ledger
+│   └── live2d-characters/               # four characters, prompts, cost ledger
 └── assets/                              # banner and showcase media
 ```
 
@@ -230,6 +281,8 @@ nano-banana-3-skills-for-production/
 | `Reference image not found` | The `--ref` path is wrong. Generate the background plate first and pass its raw PNG. |
 | A transparent layer comes back as a full scene | Say "isolated on a completely transparent background" and name the edges it should touch; see `references/prompt-recipes.md`. |
 | Playwright QA times out waiting for `#screenshot-ready` | Install Chromium (`npx playwright install chromium`) and make sure the page sets `document.body.id = "screenshot-ready"` in `?screenshot=1` mode. |
+| Live2D: audit reports A3 FATAL on a face layer | Nano Banana 3 re-framed a small part. Make sure `profile.json` has `faceBox`, move the bad file to `layers/rejected/`, and regenerate only that layer with `layers --only <id> --force`. |
+| Live2D: hair or clothing that is not in the image appears | `lock` clips every layer to the silhouette layer; check that `cutout` exists and that its prompt has no `Also remove`. |
 | Contrast check fails on a busy background | Move the copy into calmer space first; use a soft, fully feathered veil only as a fallback. |
 
 ---
@@ -239,7 +292,7 @@ nano-banana-3-skills-for-production/
 | | |
 |---|---|
 | Agents | Claude Code, Codex, Cursor, and any agent that loads `SKILL.md` skills |
-| Runtime | Node.js 22 or newer, `curl`, Playwright Chromium |
+| Runtime | Node.js 22 or newer, `curl`, Playwright Chromium (`ffmpeg` optional, for the Live2D demo video) |
 | Tested on | macOS with Claude Code |
 | Model | `gemini-nano-banana-3` on EvoLink |
 
@@ -251,7 +304,9 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 `nano-banana-parallax` is adapted from Google's [`nano-banana-parallax`](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) skill in [google-gemini/demolab](https://github.com/google-gemini/demolab), also Apache-2.0. The only functional change is the image-generation step, which calls the EvoLink API instead of `@google/genai`; see [NOTICE](NOTICE) for the full list of changes. This project is not affiliated with or endorsed by Google.
 
-Kumo Tea House is a fictional brand. Every image in the example and showcase was generated with Nano Banana 3 through the EvoLink API.
+`nano-banana-live2d` is original work. It produces Live2D-style web characters with its own WebGL runtime; it does not use the Live2D Cubism SDK or produce `.moc3` files. Live2D is a trademark of Live2D Inc.; this project is not affiliated with or endorsed by Live2D Inc.
+
+Kumo Tea House is a fictional brand. The four Live2D example characters are original; the uploaded image in the Shiori example is a simulated upload generated for the test. Every image in the examples and showcase was generated with Nano Banana 3 through the EvoLink API.
 
 ---
 

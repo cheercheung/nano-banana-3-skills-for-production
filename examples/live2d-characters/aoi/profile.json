@@ -1,0 +1,25 @@
+{
+  "tier": "standard",
+  "name": { "zh": "小葵", "en": "Aoi", "ja": "あおい" },
+  "intro": {
+    "zh": "元气满满的双马尾少女，最喜欢放学后的屋顶和草莓牛奶。",
+    "en": "A cheerful twin-tailed schoolgirl who loves rooftop afternoons and strawberry milk.",
+    "ja": "放課後の屋上といちごミルクが大好きな、元気いっぱいのツインテール少女。"
+  },
+  "baseline": {
+    "skin": "warm light peach skin with soft pink blush on both cheeks, cel shaded",
+    "jaw": "thin dark-brown lineart along the jaw, same weight as the reference"
+  },
+  "extras": [
+    {
+      "id": "twin_tails",
+      "role": "hair_tail",
+      "z": "behind_body",
+      "removeHint": "the two long twin tails that hang below the red ribbons (keep the red ribbons themselves in the front hair)",
+      "prompt": "Extract ONLY the two long twin tails: the hair that hangs from just below each red ribbon down to the tips, on both sides of the body. Remove the head, face, the red ribbons, the bangs and all other hair, the body, clothes, arms and background. Amodally complete the parts of the twin tails hidden behind the arms and the body so each tail is one continuous lock."
+    }
+  ],
+  "layerNotes": {
+    "front_hair": "Include both red hair ribbons and the short tufts just above them."
+  }
+}

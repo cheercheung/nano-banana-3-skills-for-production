@@ -1,0 +1,23 @@
+{
+  "tier": "standard",
+  "name": { "zh": "栞", "en": "Shiori", "ja": "しおり" },
+  "intro": {
+    "zh": "常驻窗边座位的咖啡馆常客，拿铁要多加一份奶泡。",
+    "en": "A regular at the window seat of her favourite café. Extra foam on the latte, always.",
+    "ja": "お気に入りのカフェの窓際席の常連。ラテはいつもフォーム多めで。"
+  },
+  "baseline": {
+    "skin": "warm light skin with soft peach blush, painterly anime shading",
+    "jaw": "thin warm-brown lineart along the jaw, same weight as the reference"
+  },
+  "faceBox": { "cx": 0.49, "cy": 0.2, "w": 0.5 },
+  "extras": [
+    {
+      "id": "beret",
+      "role": "accessory_head",
+      "z": "above_front_hair",
+      "removeHint": "the cream beret (paint the top of the hair that was under it)",
+      "prompt": "Extract ONLY the cream beret with its small stem on top. Remove the head, face, hair, clothes and background."
+    }
+  ]
+}
