@@ -185,7 +185,7 @@ Or copy the skill's [`.env.example`](skills/nano-banana-parallax/.env.example) t
 
 **No key? Use EvoLink MCP.** Connect `https://mcp.evolink.ai/mcp` to your agent (browser sign-in, no key to copy) and the agent generates the images with the MCP tools instead; everything after generation runs locally. (MCP is supported by `nano-banana-parallax`; `nano-banana-live2d` currently needs the API key, because its pipeline submits a dozen layers in parallel with a budget cap.)
 
-Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-manual/image-series/nanobanana-3/nanobanana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills)
+Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-manual/image-series/nanobanana/nanobanana-3/nanobanana-3-image-generate?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills)
 
 ---
 
