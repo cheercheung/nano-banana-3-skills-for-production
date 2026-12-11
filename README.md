@@ -71,12 +71,27 @@ Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_
 | [**nano-banana-parallax**](skills/nano-banana-parallax/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
 | [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.8 MB HTML rig viewer with mouse follow, blinking, lip movement, per-part hair physics and wind, 8 expressions, 5 motions, live parameter sliders, a part-layer checklist, layer breakdown and mesh views, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
 | [**nano-banana-25d-poster**](skills/nano-banana-25d-poster/) | A 2.5D motion poster from one image (product photo, portrait or illustration): 3 to 5 transparent layers bent by a depth map, an 8-second 60fps 9:16 parallax loop, and the layer assets. With a product or copy, also a 12-second 3D text poster with the headline behind the subject (Chinese, Japanese or English) | `background: transparent` layer extraction with `--ref`, hidden-area fill behind the subject, depth map, near-lens foreground | ✅ Tested (3 runs, about $0.30 each) |
+| [**nano-banana-ecom-layers**](skills/nano-banana-ecom-layers/) | A full e-commerce image set from one product: hero photo split into editable layers, the product placed into new backgrounds with real shadows, variants edited on the same photo, lifestyle scenes, a white-studio main image, then 12 detail pages and 10 ad variants (3:4 / 1:1 / 9:16) with live copy and prices | per-layer splitting with hidden-area fill, `background: transparent`, multi-reference placement and in-photo edits | ✅ Tested ([example](skills/nano-banana-ecom-layers/examples/yuguang-candle-zh/)) |
 
 More skills will be added here as they pass a full production run.
 
 ---
 
 ## 🖼️ Showcase
+
+### E-commerce set: 隅光 YUGUANG winter candle (fictional)
+
+**Promo film (30 s, Chinese):** one product photo, split into layers by Nano Banana 3, re-set in new backgrounds, then twenty-two store images.
+
+<p align="center">
+  <a href="assets/showcase/ecom-layers/promo-30s-720p.mp4"><img src="assets/showcase/ecom-layers/promo-poster.jpg" alt="Promo film for the Nano Banana 3 e-commerce layers skill: a smoked-glass candle on travertine with the title Nano Banana 3 电商拆层. Click to play the 30-second video" width="100%" /></a>
+</p>
+
+<p align="center"><a href="assets/showcase/ecom-layers/promo-30s-720p.mp4">▶ Watch the 30-second promo film (MP4)</a> · <a href="skills/nano-banana-ecom-layers/examples/yuguang-candle-zh/">Prompts, kit and costs</a></p>
+
+<p align="center">
+  <img src="skills/nano-banana-ecom-layers/examples/yuguang-candle-zh/overview.jpg" alt="Twelve detail pages and ten ad variants for a fictional candle brand, all built from Nano Banana 3 photos" width="100%" />
+</p>
 
 ### Parallax website: Kumo Tea House (fictional)
 
@@ -176,6 +191,7 @@ Or pick the ones you want:
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-live2d
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-25d-poster
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-ecom-layers
 ```
 
 ### Codex
@@ -316,10 +332,15 @@ nano-banana-3-skills-for-production/
 │   │   ├── references/                  # layer prompts, runtime, QA, evaluations
 │   │   ├── scripts/                     # live2d_pipeline.mjs, qa_capture.mjs
 │   │   └── assets/viewer/               # WebGL runtime, UI template, zh/en/ja strings
-│   └── nano-banana-25d-poster/
+│   ├── nano-banana-25d-poster/
+│   │   ├── SKILL.md
+│   │   ├── references/                  # layering, text poster, evaluations
+│   │   └── scripts/                     # nb3_generate.py, render_parallax.py, build_poster.py, layers_qa.py
+│   └── nano-banana-ecom-layers/
 │       ├── SKILL.md
-│       ├── references/                  # layering, text poster, evaluations
-│       └── scripts/                     # nb3_generate.py, render_parallax.py, build_poster.py, layers_qa.py
+│       ├── references/                  # prompt templates, kit.json fields
+│       ├── scripts/                     # nb3.py, build_set.py, render.mjs
+│       └── examples/yuguang-candle-zh/  # jobs, kit, overview of the 22 images
 ├── examples/
 │   ├── parallax-kumo-tea-house/         # finished site, prompts, cost ledger
 │   └── live2d-characters/               # four characters, prompts, cost ledger
