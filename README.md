@@ -6,7 +6,10 @@
 > ```bash
 > npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-parallax
 > npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-25d-poster
 > ```
+>
+> All of them in one command: `npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill '*' -g -y`
 
 <p align="center">
   <strong>Agent skills that turn Nano Banana 3 into finished, shippable work. One EvoLink API key, no Gemini setup.</strong>
@@ -67,6 +70,7 @@ Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_
 |-------|--------------|-----------------------------|--------|
 | [**nano-banana-parallax**](skills/nano-banana-parallax/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
 | [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.8 MB HTML rig viewer with mouse follow, blinking, lip movement, per-part hair physics and wind, 8 expressions, 5 motions, live parameter sliders, a part-layer checklist, layer breakdown and mesh views, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
+| [**nano-banana-25d-poster**](skills/nano-banana-25d-poster/) | A 2.5D motion poster from one image (product photo, portrait or illustration): 3 to 5 transparent layers bent by a depth map, an 8-second 60fps 9:16 parallax loop, and the layer assets. With a product or copy, also a 12-second 3D text poster with the headline behind the subject (Chinese, Japanese or English) | `background: transparent` layer extraction with `--ref`, hidden-area fill behind the subject, depth map, near-lens foreground | ✅ Tested (3 runs, about $0.30 each) |
 
 More skills will be added here as they pass a full production run.
 
@@ -160,9 +164,18 @@ More skills will be added here as they pass a full production run.
 
 ### Any agent ([skills CLI](https://skills.sh))
 
+One command installs every skill, globally and without prompts:
+
+```bash
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill '*' -g -y
+```
+
+Or pick the ones you want:
+
 ```bash
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-parallax
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-live2d
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-25d-poster
 ```
 
 ### Codex
@@ -184,6 +197,7 @@ codex plugin add nano-banana-3-skills@nano-banana-3-skills
 git clone https://github.com/cheercheung/nano-banana-3-skills-for-production.git
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-live2d ~/.claude/skills/
+cp -R nano-banana-3-skills-for-production/skills/nano-banana-25d-poster ~/.claude/skills/
 ```
 
 Use your agent's skills folder in place of `~/.claude/skills/` (for example `~/.agents/skills/` or a project's `.claude/skills/`).
@@ -197,6 +211,8 @@ npx playwright install chromium
 ```
 
 The Live2D skill also uses `ffmpeg` for its demo video (optional).
+
+The 2.5D poster skill needs no `npm install`: its Python scripts run with [`uv`](https://docs.astral.sh/uv/) and fetch their own dependencies. It needs `ffmpeg`, and the text poster also needs Node 18+.
 
 Your agent usually runs this itself the first time it uses the skill.
 
@@ -240,6 +256,12 @@ For a Live2D-style character:
 
 or attach an illustration and say "make this character move". The agent generates a front-facing master (or normalizes your image), splits it into layers on Nano Banana 3, audits registration, builds `dist/index.html`, and checks it in a browser in all three languages.
 
+For a 2.5D motion poster:
+
+> Use nano-banana-25d-poster to turn this product photo into a 2.5D poster video. The product is a smoked-glass candle; headline "Winter Light".
+
+The agent splits the image into 3 to 5 transparent layers with Nano Banana 3, makes a depth map, renders an 8-second 60fps parallax loop, packs the layers, and, because a product and headline were given, also renders the 3D text poster.
+
 Tips:
 
 - **Draft at 1K, ship at 4K.** A 1K draft costs about $0.035 per image.
@@ -267,6 +289,8 @@ Measured on the [Live2D characters example](examples/live2d-characters/) (2K ima
 | Lite character (7 parts) | 9 | about $0.49 | about 55 s |
 | Normalizing an uploaded image | +1 | +$0.06 | +35 s |
 
+A 2.5D poster takes about 6 calls at 2K (extend, 3 layers, depth map, near foreground): about $0.30.
+
 A 4K image bills at about $0.11: the 4K image price plus thinking tokens, plus about $0.002 for each reference image. Every call is logged to `evolink-tasks.jsonl` next to its output so you can audit the run. Prices change; check your EvoLink dashboard.
 
 ---
@@ -287,11 +311,15 @@ nano-banana-3-skills-for-production/
 │   │   ├── SKILL.md                     # the workflow the agent follows
 │   │   ├── references/                  # prompt recipes, evaluation scenarios
 │   │   └── scripts/                     # layer_pipeline.mjs, qa_capture.mjs
-│   └── nano-banana-live2d/
+│   ├── nano-banana-live2d/
+│   │   ├── SKILL.md
+│   │   ├── references/                  # layer prompts, runtime, QA, evaluations
+│   │   ├── scripts/                     # live2d_pipeline.mjs, qa_capture.mjs
+│   │   └── assets/viewer/               # WebGL runtime, UI template, zh/en/ja strings
+│   └── nano-banana-25d-poster/
 │       ├── SKILL.md
-│       ├── references/                  # layer prompts, runtime, QA, evaluations
-│       ├── scripts/                     # live2d_pipeline.mjs, qa_capture.mjs
-│       └── assets/viewer/               # WebGL runtime, UI template, zh/en/ja strings
+│       ├── references/                  # layering, text poster, evaluations
+│       └── scripts/                     # nb3_generate.py, render_parallax.py, build_poster.py, layers_qa.py
 ├── examples/
 │   ├── parallax-kumo-tea-house/         # finished site, prompts, cost ledger
 │   └── live2d-characters/               # four characters, prompts, cost ledger

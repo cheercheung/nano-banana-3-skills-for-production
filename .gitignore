@@ -8,3 +8,4 @@ work/
 qa-captures/
 qa-out/
 evolink-tasks.jsonl
+__pycache__/
