@@ -4,10 +4,10 @@ Four characters built end to end by Claude Code with the [`nano-banana-live2d`](
 
 | Folder | Input | Tier and extras | Calls | Billed | HTML |
 |--------|-------|-----------------|-------|--------|------|
-| [`aoi/`](aoi/) | Idea in Chinese: "扎双马尾、红色发带、穿水手服的元气少女" (an energetic schoolgirl with twin tails, red ribbons and a sailor uniform) | standard + twin tails | 14 | $0.833 | 0.58 MB |
-| [`yoru/`](yoru/) | Idea in Japanese: "猫耳ヘッドホンをつけた黒髪の男の子、眠そうな目、オーバーサイズのパーカー" (a sleepy black-haired boy with cat-ear headphones and an oversized hoodie) | standard + headphones | 21 | $1.245 | 0.33 MB |
-| [`shiori/`](shiori/) | Image: landscape, three-quarter view, holding a latte, busy café background | normalize + standard + beret | 13 | $0.740 | 0.59 MB |
-| [`rin/`](rin/) | The smoke-test master | lite (7 part layers, no talking) | 8 | $0.438 | 0.30 MB |
+| [`aoi/`](aoi/) | Idea in Chinese: "扎双马尾、红色发带、穿水手服的元气少女" (an energetic schoolgirl with twin tails, red ribbons and a sailor uniform) | standard + twin tails | 14 | $0.833 | 0.60 MB |
+| [`yoru/`](yoru/) | Idea in Japanese: "猫耳ヘッドホンをつけた黒髪の男の子、眠そうな目、オーバーサイズのパーカー" (a sleepy black-haired boy with cat-ear headphones and an oversized hoodie) | standard + headphones | 21 | $1.245 | 0.34 MB |
+| [`shiori/`](shiori/) | Image: landscape, three-quarter view, holding a latte, busy café background | normalize + standard + beret | 13 | $0.740 | 0.60 MB |
+| [`rin/`](rin/) | The smoke-test master | lite (7 part layers, no talking) | 8 | $0.438 | 0.32 MB |
 
 Each folder holds:
 
@@ -29,7 +29,7 @@ python3 -m http.server 8125
 # open http://localhost:8125/aoi/
 ```
 
-Move the mouse, click the character, switch expressions and languages (中文 / EN / 日本語), and try the layer breakdown, mesh and green-screen buttons on the right. `?lang=ja` picks the language and `?debug` shows FPS.
+Each page is a rig viewer: expressions and motions on the left, a toolbar on top (mouse follow, blink, breathing, physics, mesh, layer breakdown, background), live parameter sliders and the part-layer checklist on the right. Move the mouse, click the character, drag a slider to pin that parameter, untick a part to hide it, and switch languages (中文 / EN / 日本語). `?lang=ja` picks the language. The pages were rebuilt with the rig viewer on 2026-12-11 from the same layers; no new generation calls.
 
 ## What happened during the run
 

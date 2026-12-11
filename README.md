@@ -66,7 +66,7 @@ Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_
 | Skill | What you get | Nano Banana 3 features used | Status |
 |-------|--------------|-----------------------------|--------|
 | [**nano-banana-parallax**](skills/nano-banana-parallax/) | A self-contained 4K scroll-driven 2.5D parallax website: 5 to 6 scenes, 3 depth planes each, one-way camera transitions, automated contrast QA | `background: transparent`, `--ref` for matching light and perspective, 4K output | ✅ Tested ([example](examples/parallax-kumo-tea-house/)) |
-| [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.6 MB HTML file with mouse follow, blinking, lip movement, hair physics, 7 expressions, layer breakdown view, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
+| [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.8 MB HTML rig viewer with mouse follow, blinking, lip movement, per-part hair physics and wind, 8 expressions, 5 motions, live parameter sliders, a part-layer checklist, layer breakdown and mesh views, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
 
 More skills will be added here as they pass a full production run.
 
@@ -122,6 +122,12 @@ More skills will be added here as they pass a full production run.
   <img src="assets/showcase/live2d/layer-breakdown.gif" alt="The same character pulled apart into its layers: back hair, hair tails, body, face base, eye whites, irises, closed eyes, brows, mouths and front hair, with mesh wireframes" width="49%" />
 </p>
 
+**The page is a rig viewer:** expressions and motions on the left, a toolbar on top, live parameter sliders and every part layer on the right. Drag a slider to pin that parameter; untick a part to hide it.
+
+<p align="center">
+  <img src="assets/showcase/live2d/rig-viewer.jpg" alt="The rig viewer page: Aoi in the centre, expressions and motions on the left, a toolbar with mouse follow, blink, breathing, physics, mesh, layer breakdown and background on top, and angle, eye, body and physics sliders with a part-layer checklist on the right" width="100%" />
+</p>
+
 <p align="center"><a href="assets/showcase/live2d/demo-30s-720p.mp4">Full 30-second demo (MP4)</a> · <a href="examples/live2d-characters/">All four characters, prompts and costs</a></p>
 
 **From an uploaded image:** Nano Banana 3 redraws it as a front-facing reference, splits it into 11 registered transparent layers plus a silhouette, and the skill packs them into one HTML file.
@@ -137,7 +143,7 @@ More skills will be added here as they pass a full production run.
 <table>
   <tr>
     <td><img src="assets/showcase/live2d/turn-matrix.jpg" alt="The character turning its head in nine directions with 2.5D parallax between face, hair and back hair" /></td>
-    <td><img src="assets/showcase/live2d/expressions.jpg" alt="Seven expressions: neutral, smile, wink, surprised, sleepy, angry, shy" /></td>
+    <td><img src="assets/showcase/live2d/expressions.jpg" alt="Eight expressions: neutral, smile, pouty, shy, wink, surprised, sleepy, angry" /></td>
   </tr>
 </table>
 
