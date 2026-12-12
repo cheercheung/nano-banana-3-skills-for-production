@@ -12,7 +12,8 @@ Run every scenario with only `EVOLINK_API_KEY` (or `EVOLINK_AI_API`) set and the
   - `check` ALL PASS (measured: photo match 2.13/255; each toggle matches its own layer 0.97 to 0.99);
   - turning the street lamp off darkens the left pavement and its reflections but not the vending machines;
   - rain streaks are visible near lamps and faint in the dark; fog gives halos round each lamp;
-  - `dist/index.html` 6.2 MB, demo 40 s 1080p.
+  - `dist/index.html` 6.2 MB; `qa/demo.mp4` is a 1080p recording of the whole page with the control panel and a
+    cursor operating it.
 - **Fail signals:** a hard circular edge around a light's pool; the vending machines dimming with the street lamp;
   the orb tinting the whole street (depth range too compressed).
 

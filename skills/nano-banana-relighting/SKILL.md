@@ -6,7 +6,7 @@ description: >-
   photoreal light layer, and four material maps (albedo, normals, depth, roughness) drive a movable light orb
   with shadows and wet-floor reflections, rain lit by the lamps, and fog halos. Ships as one self-contained
   HTML file (zero-dependency WebGL2, click a lamp to switch it, recolour any light, presets, Chinese / English /
-  Japanese UI) plus a 40-second 1080p demo video. Use when the user asks to "relight a scene", "switch lights on
+  Japanese UI) plus a 1080p recording of the page and its control panel in use. Use when the user asks to "relight a scene", "switch lights on
   and off in a photo", "interactive lighting", "turn off the lamps one by one", "move a light around the
   picture", "light orb", "relighting demo", or "nano banana relighting" (重新打光、交互式光影、逐盏开关灯、
   光球照亮场景). Not for 2.5D parallax videos (nano-banana-25d-poster), animated characters
@@ -26,8 +26,9 @@ metadata:
 - `dist/index.html`: one file, 4 to 7 MB, opens straight in a browser (WebGL2). Every light can be clicked
   off and on, dimmed and recoloured; a light orb can be dragged through the scene; rain, fog/haze, ambient,
   exposure, parallax; presets; a layer-breakdown view; a Play button that runs the demo.
-- `qa/demo.mp4`: 40 s, 1920×1080, 30 fps: lights off one by one, back on farthest first, the orb wandering
-  through four colours, rain (outdoor) and fog.
+- `qa/demo.mp4`: about 75 s, 1920×1080, 30 fps, a screen recording of the whole page, picture and control panel,
+  with a visible cursor operating it: clicking lamps in the picture, a switch, a dimmer, recolouring, off one by
+  one / on far to near, dragging the orb, rain and fog sliders, presets, the breakdown views and the languages.
 - `build/` light layers and maps, `qa/` check sheets and reports, `evolink-tasks.jsonl` with every call's cost.
 
 **How it works (why it looks like a photo):** Nano Banana 3 *draws* every lighting state: for each light it edits
@@ -122,11 +123,15 @@ Viewer controls, tuning knobs and the scripting API: [viewer.md](references/view
 ## 5. Demo video
 
 ```bash
-node $S/qa_capture.mjs video --task-dir <task> --fps 30     # qa/demo.mp4, about 2 minutes to capture
+node $S/qa_capture.mjs video --task-dir <task> [--lang zh]  # qa/demo.mp4 + qa/demo-steps.json, 3 to 5 min to capture
 ```
 
-The timeline is deterministic (same frames every run). Pull a few frames (`ffmpeg -i qa/demo.mp4 -vf fps=0.5,tile=5x4`)
-and check that each beat reads.
+The demo always shows the control panel: it is a scripted tour of the real page at 1920×1080 with a drawn cursor
+that clicks and drags the actual controls (never a picture-only render). It runs on Playwright's virtual clock, so
+every frame is exactly 1/30 s apart and every run gives the same video. `demo-steps.json` lists when each beat
+starts. Pull a few frames (`ffmpeg -i qa/demo.mp4 -vf fps=0.25,scale=640:-1,tile=4x5`) and check that the cursor
+lands on each control and the picture reacts. `--clean` renders the picture alone (`qa/demo_clean.mp4`) for
+editing into other videos; it is never the deliverable.
 
 ## 6. Deliver
 

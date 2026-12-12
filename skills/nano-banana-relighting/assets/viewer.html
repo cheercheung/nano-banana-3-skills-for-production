@@ -402,9 +402,9 @@ function buildUI(){
   const outdoor = SCENE.outdoor !== false;
   $("#rainRow").style.display = outdoor ? "" : "none";
   const pr = $("#presets"); pr.innerHTML = "";
-  Object.keys(PRESETS).filter(k => outdoor || k !== "storm").forEach(k => { const b = document.createElement("button"); b.textContent = t("p_"+k); b.onclick = () => applyPreset(k); pr.appendChild(b); });
+  Object.keys(PRESETS).filter(k => outdoor || k !== "storm").forEach(k => { const b = document.createElement("button"); b.dataset.k = k; b.textContent = t("p_"+k); b.onclick = () => applyPreset(k); pr.appendChild(b); });
   const vw = $("#views"); vw.innerHTML = "";
-  ["final","dark","albedo","normal","depth","rough","layers"].forEach((k, i) => { const b = document.createElement("button"); b.textContent = t("v_"+k);
+  ["final","dark","albedo","normal","depth","rough","layers"].forEach((k, i) => { const b = document.createElement("button"); b.dataset.k = k; b.textContent = t("v_"+k);
     b.onclick = () => { S.view = i; syncViews(); }; vw.appendChild(b); });
   syncViews(); syncOrb();
   $("#play").textContent = t(demo.on ? "stop" : "play");
