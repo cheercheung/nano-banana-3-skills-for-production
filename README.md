@@ -7,6 +7,7 @@
 > npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-parallax
 > npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d
 > npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-25d-poster
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-relighting
 > ```
 >
 > All of them in one command: `npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill '*' -g -y`
@@ -72,6 +73,7 @@ Every skill calls Nano Banana 3 through [EvoLink](https://evolink.ai/signup?utm_
 | [**nano-banana-live2d**](skills/nano-banana-live2d/) | A Live2D-style interactive character from one image or one sentence: a single 0.3 to 0.8 MB HTML rig viewer with mouse follow, blinking, lip movement, per-part hair physics and wind, 8 expressions, 5 motions, live parameter sliders, a part-layer checklist, layer breakdown and mesh views, and a Chinese / English / Japanese UI | `background: transparent` part extraction with `--ref`, amodal completion of hidden areas, full-image edits for closed eyes and open mouth | ✅ Tested ([example](examples/live2d-characters/)) |
 | [**nano-banana-25d-poster**](skills/nano-banana-25d-poster/) | A 2.5D motion poster from one image (product photo, portrait or illustration): 3 to 5 transparent layers bent by a depth map, an 8-second 60fps 9:16 parallax loop, and the layer assets. With a product or copy, also a 12-second 3D text poster with the headline behind the subject (Chinese, Japanese or English) | `background: transparent` layer extraction with `--ref`, hidden-area fill behind the subject, depth map, near-lens foreground | ✅ Tested (3 runs, about $0.30 each) |
 | [**nano-banana-ecom-layers**](skills/nano-banana-ecom-layers/) | A full e-commerce image set from one product: hero photo split into editable layers, the product placed into new backgrounds with real shadows, variants edited on the same photo, lifestyle scenes, a white-studio main image, then 12 detail pages and 10 ad variants (3:4 / 1:1 / 9:16) with live copy and prices | per-layer splitting with hidden-area fill, `background: transparent`, multi-reference placement and in-photo edits | ✅ Tested ([example](skills/nano-banana-ecom-layers/examples/yuguang-candle-zh/)) |
+| [**nano-banana-relighting**](skills/nano-banana-relighting/) | An interactive relighting page from one night scene (a photo or one sentence): click any lamp to switch it off and on, recolour it, drag a light orb through the scene with shadows and wet-floor reflections, add rain lit by the lamps and fog halos. One self-contained WebGL2 HTML file (Chinese / English / Japanese UI) plus a 40-second 1080p demo video | full-image edits that switch off one light at a time while every other pixel stays aligned; albedo, normal, depth and roughness maps drawn from the same photo | ✅ Tested (2 scenes, about $0.60 each) |
 
 More skills will be added here as they pass a full production run.
 
@@ -192,6 +194,7 @@ npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-bana
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-live2d
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-25d-poster
 npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-ecom-layers
+npx skills add cheercheung/nano-banana-3-skills-for-production --skill nano-banana-relighting
 ```
 
 ### Codex
@@ -214,6 +217,7 @@ git clone https://github.com/cheercheung/nano-banana-3-skills-for-production.git
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-live2d ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-25d-poster ~/.claude/skills/
+cp -R nano-banana-3-skills-for-production/skills/nano-banana-relighting ~/.claude/skills/
 ```
 
 Use your agent's skills folder in place of `~/.claude/skills/` (for example `~/.agents/skills/` or a project's `.claude/skills/`).
@@ -278,6 +282,12 @@ For a 2.5D motion poster:
 
 The agent splits the image into 3 to 5 transparent layers with Nano Banana 3, makes a depth map, renders an 8-second 60fps parallax loop, packs the layers, and, because a product and headline were given, also renders the 3D text poster.
 
+For an interactive relighting page:
+
+> Use nano-banana-relighting on "a rainy Tokyo back street at night with a street lamp, vending machines, a shop sign, a lit window, a door lamp and distant street lamps".
+
+The agent generates the scene, asks Nano Banana 3 to switch off each light in turn, turns every difference into a light layer, generates albedo, normal, depth and roughness maps, builds `dist/index.html`, checks it in a browser (every lamp toggles exactly its own light, the page reproduces the photo with all lamps on), and renders a 40-second demo video.
+
 Tips:
 
 - **Draft at 1K, ship at 4K.** A 1K draft costs about $0.035 per image.
@@ -336,11 +346,16 @@ nano-banana-3-skills-for-production/
 │   │   ├── SKILL.md
 │   │   ├── references/                  # layering, text poster, evaluations
 │   │   └── scripts/                     # nb3_generate.py, render_parallax.py, build_poster.py, layers_qa.py
-│   └── nano-banana-ecom-layers/
+│   ├── nano-banana-ecom-layers/
+│   │   ├── SKILL.md
+│   │   ├── references/                  # prompt templates, kit.json fields
+│   │   ├── scripts/                     # nb3.py, build_set.py, render.mjs
+│   │   └── examples/yuguang-candle-zh/  # jobs, kit, overview of the 22 images
+│   └── nano-banana-relighting/
 │       ├── SKILL.md
-│       ├── references/                  # prompt templates, kit.json fields
-│       ├── scripts/                     # nb3.py, build_set.py, render.mjs
-│       └── examples/yuguang-candle-zh/  # jobs, kit, overview of the 22 images
+│       ├── references/                  # prompts, viewer, how it works, evaluations
+│       ├── scripts/                     # nb3_generate.py, relight_build.py, qa_capture.mjs
+│       └── assets/viewer.html           # WebGL2 relighting viewer template
 ├── examples/
 │   ├── parallax-kumo-tea-house/         # finished site, prompts, cost ledger
 │   └── live2d-characters/               # four characters, prompts, cost ledger

@@ -6,8 +6,8 @@
   "plugins": [
     {
       "name": "nano-banana-3-skills",
-      "version": "1.2.0",
-      "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key: 4K scroll-driven parallax websites and Live2D-style interactive characters from one image or one sentence.",
+      "version": "1.4.0",
+      "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key: 4K scroll-driven parallax websites, Live2D-style interactive characters, full e-commerce image sets (detail pages and ad variants), and interactive relighting pages where every lamp in a scene switches on and off, from one image or one sentence.",
       "source": {
         "source": "local",
         "path": "./"
