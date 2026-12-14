@@ -1,24 +1,27 @@
 # Nano Banana 3 Skills for Production
 
 > [!IMPORTANT]
-> **These skills now live in [Awesome Nano Banana 3](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-prompt-library#agent-skills)**, next to 450+ community cases. Install from there:
+> **These skills now live in [Awesome Nano Banana 3](https://github.com/EvoLinkAI/Awesome-Nano-Banana-3-usecases-library#agent-skills)**, alongside the community gallery. Install from there:
 >
 > ```bash
-> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-parallax
-> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-live2d
-> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-25d-poster
-> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill nano-banana-relighting
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill nano-banana-parallax
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill nano-banana-live2d
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill nano-banana-25d-poster
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill nano-banana-ecom-layers
+> npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill nano-banana-relighting
 > ```
 >
-> All of them in one command: `npx skills add EvoLinkAI/Awesome-Nano-Banana-3-prompt-library --skill '*' -g -y`
+> All five support [EvoLink API keys](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills&utm_content=skills_key) or [EvoLink MCP](https://evolink.ai/mcp?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills&utm_content=skills_mcp).
+>
+> All of them in one command: `npx skills add EvoLinkAI/Awesome-Nano-Banana-3-usecases-library --skill '*' -g -y`
 
 <p align="center">
-  <strong>Agent skills that turn Nano Banana 3 into finished, shippable work. One EvoLink API key, no Gemini setup.</strong>
+  <strong>Agent skills that turn Nano Banana 3 into finished, shippable work. Choose an EvoLink API key or sign in with EvoLink MCP.</strong>
 </p>
 
 <p align="center">
   <a href="https://evolink.ai/signup?utm_source=github&utm_medium=banner&utm_campaign=nano-banana-3-skills">
-    <img src="assets/banner.jpg" alt="Nano Banana 3 Skills for Production: agent skills for 4K parallax websites and Live2D-style characters, running on an EvoLink API key" width="100%" />
+    <img src="assets/banner.jpg" alt="Nano Banana 3 Skills for Production: agent skills for 4K parallax websites and Live2D-style characters, using EvoLink API or MCP" width="100%" />
   </a>
 </p>
 
@@ -217,6 +220,7 @@ git clone https://github.com/cheercheung/nano-banana-3-skills-for-production.git
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-parallax ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-live2d ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-25d-poster ~/.claude/skills/
+cp -R nano-banana-3-skills-for-production/skills/nano-banana-ecom-layers ~/.claude/skills/
 cp -R nano-banana-3-skills-for-production/skills/nano-banana-relighting ~/.claude/skills/
 ```
 
@@ -240,16 +244,12 @@ Your agent usually runs this itself the first time it uses the skill.
 
 ## Getting an API Key
 
-1. Sign up at [evolink.ai](https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills) and create an API key.
-2. Make it available to the scripts:
+All five skills use the same EvoLink account. Pick one way to connect.
 
-```bash
-export EVOLINK_API_KEY=your_key_here
-```
+- [Create an API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills&utm_content=skills_key). Set `EVOLINK_API_KEY` locally, or fill in a copy of the skill's `.env.example` outside your repository. Never paste the key into chat.
+- [Connect EvoLink MCP](https://evolink.ai/mcp?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills&utm_content=skills_mcp). Add `https://mcp.evolink.ai/mcp` to your agent and sign in through the browser. You can skip API key setup.
 
-Or copy the skill's [`.env.example`](skills/nano-banana-parallax/.env.example) to a `.env` file outside your repository and run the scripts with `node --env-file=.env`. Never commit the key. The finished websites make no API calls and contain no keys.
-
-**No key? Use EvoLink MCP.** Connect `https://mcp.evolink.ai/mcp` to your agent (browser sign-in, no key to copy) and the agent generates the images with the MCP tools instead; everything after generation runs locally. (MCP is supported by `nano-banana-parallax`; `nano-banana-live2d` currently needs the API key, because its pipeline submits a dozen layers in parallel with a budget cap.)
+The agent reuses your connection. With MCP it runs `--mcp-plan` locally, then uses its EvoLink tools for the approved images. See the [setup guide](llms-install.md) for client commands and offline checks.
 
 Nano Banana 3 API reference: [evolink.ai/docs](https://evolink.ai/docs/en/api-manual/image-series/nanobanana/nanobanana-3/nanobanana-3-image-generate?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills)
 
@@ -368,7 +368,7 @@ nano-banana-3-skills-for-production/
 
 | Symptom | Fix |
 |---------|-----|
-| `Missing EVOLINK_API_KEY` | Export the key, run with `node --env-file=.env`, or connect the EvoLink MCP server. |
+| `Missing EVOLINK_API_KEY` | Choose [API key or MCP](#getting-an-api-key) and follow the instructions for your skill. |
 | `HTTP 401` or `HTTP 403` | The key is wrong, revoked, or has no access to `gemini-nano-banana-3`. Check it on EvoLink. |
 | `HTTP 402 insufficient_quota` | Top up your EvoLink balance. |
 | `Reference upload failed` | `curl` must be on your `PATH`; the upload goes to EvoLink file storage. |
@@ -405,5 +405,5 @@ Kumo Tea House is a fictional brand. The four Live2D example characters are orig
 ---
 
 <p align="center">
-  Powered by <a href="https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills"><strong>EvoLink</strong></a>: one API key for Nano Banana 3 and other image, video, and audio models.
+  Powered by <a href="https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3-skills"><strong>EvoLink</strong></a>: API key or MCP access to Nano Banana 3 and other image, video, and audio models.
 </p>

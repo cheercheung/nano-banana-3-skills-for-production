@@ -32,8 +32,12 @@ def load_env(path):
                 k, v = line.split('=', 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
     key = os.environ.get('EVOLINK_API_KEY')
-    if not key:
-        sys.exit('EVOLINK_API_KEY is not set (pass --env <file> or export it).')
+    if not key or not key.strip():
+        sys.exit(
+            "Missing EVOLINK_API_KEY. Set it locally or pass --env <file>. Never paste it in chat.\n"
+            "Create a key: https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-ecom-layers_key\n"
+            "Or connect EvoLink MCP in your agent and use --mcp-plan: https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-ecom-layers_mcp"
+        )
     return key
 
 
@@ -64,13 +68,17 @@ def upload(key, path):
     return _uploads[path]
 
 
+def job_input(job):
+    return {'prompt': job['prompt'], 'size': job.get('size', '3:4'),
+            'quality': job.get('quality', '2K'), 'background': job.get('background', 'auto')}
+
+
 def run(key, root, job):
     out = os.path.join(root, job['out'])
     if os.path.exists(out):
         return job['id'], 'skip (exists)'
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
-    body = {'model': MODEL, 'prompt': job['prompt'], 'size': job.get('size', '3:4'),
-            'quality': job.get('quality', '2K'), 'background': job.get('background', 'auto')}
+    body = {'model': MODEL, **job_input(job)}
     refs = [upload(key, os.path.join(root, r)) for r in job.get('refs', [])]
     if refs:
         body['image_urls'] = refs
@@ -119,15 +127,27 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'cost':
         return cost(sys.argv[2] if len(sys.argv) > 2 else '.')
     ap = argparse.ArgumentParser()
+    ap.add_argument("--mcp-plan", action="store_true",
+                    help="Print offline agent requests as JSON Lines without uploading or generating")
     ap.add_argument('--env', default='.env')
     ap.add_argument('jobs')
     ap.add_argument('only', nargs='*')
     a = ap.parse_args()
-    key = load_env(a.env)
+    key = None if a.mcp_plan else load_env(a.env)
     root = os.path.dirname(os.path.abspath(a.jobs))
     jobs = [j for j in json.load(open(a.jobs, encoding='utf-8')) if not a.only or j['id'] in a.only]
     for stage in sorted({j.get('stage', 1) for j in jobs}):
         batch = [j for j in jobs if j.get('stage', 1) == stage]
+        if a.mcp_plan:
+            pending = [j for j in batch if not os.path.exists(os.path.join(root, j['out']))]
+            if not pending:
+                continue
+            for j in pending:
+                print(json.dumps(dict(model=MODEL, input=job_input(j), stage=stage, id=j['id'],
+                                      refs=[os.path.join(root, r) for r in j.get('refs', [])],
+                                      out=os.path.join(root, j['out']),
+                                      ledger=os.path.join(root, 'evolink-tasks.jsonl')), ensure_ascii=False))
+            return  # Later stages reference files that have not been generated yet.
         print(f'-- stage {stage}: {len(batch)} job(s)', flush=True)
         with ThreadPoolExecutor(6) as ex:
             for jid, msg in ex.map(lambda j: run(key, root, j), batch):

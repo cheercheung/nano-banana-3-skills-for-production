@@ -57,8 +57,12 @@ def load_env_file(path: str) -> None:
 
 def api_key() -> str:
     key = os.environ.get("EVOLINK_API_KEY") or os.environ.get("EVOLINK_AI_API")
-    if not key:
-        sys.exit("Missing EVOLINK_API_KEY. Create a key at https://evolink.ai, then export it or pass --env-file.")
+    if not key or not key.strip():
+        sys.exit(
+            "Missing EVOLINK_API_KEY. Set it locally or pass --env-file <file>. Never paste it in chat.\n"
+            "Create a key: https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-relighting_key\n"
+            "Or connect EvoLink MCP in your agent and use --mcp-plan: https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-relighting_mcp"
+        )
     return key
 
 
@@ -114,15 +118,20 @@ def image_info(path: Path) -> str:
 
 
 def generate(prompt: str, out: Path, refs: list[Path], *, ratio: str, size: str,
-             background: str, thinking: str, ledger: Path, label: str = "") -> Path:
+             background: str, thinking: str, ledger: Path, label: str = "", mcp_plan: bool = False) -> Path:
     if background not in BACKGROUNDS:
         raise ValueError(f"background must be one of {sorted(BACKGROUNDS)}")
-    key = api_key()
-    started = time.time()
     body = {
         "model": DEFAULT_MODEL, "prompt": prompt, "size": ratio, "quality": size,
         "background": background, "model_params": {"thinking_level": THINKING[thinking]},
     }
+    if mcp_plan:
+        if not out.exists():
+            print(json.dumps(dict(model=body.pop("model"), input=body, refs=list(map(str, refs)),
+                                  out=str(out), ledger=str(ledger)), ensure_ascii=False))
+        return out
+    key = api_key()
+    started = time.time()
     if refs:
         body["image_urls"] = [upload(r, key) for r in refs]
     created = http_json("POST", f"{API_BASE}/v1/images/generations", key, body)
@@ -157,7 +166,7 @@ def generate(prompt: str, out: Path, refs: list[Path], *, ratio: str, size: str,
     return out
 
 
-def run_batch(jobs_path: Path, thinking: str) -> int:
+def run_batch(jobs_path: Path, thinking: str, mcp_plan: bool = False) -> int:
     spec = json.loads(jobs_path.read_text(encoding="utf-8"))
     root = jobs_path.parent
     ratio, size = spec.get("ratio", "9:16"), spec.get("size", "2K")
@@ -165,7 +174,7 @@ def run_batch(jobs_path: Path, thinking: str) -> int:
     layers = spec["layers"]
     pending = [j for j in layers if not (root / j["out"]).exists()]
     skipped = [j["id"] for j in layers if j not in pending]
-    if skipped:
+    if skipped and not mcp_plan:
         print(f"skip (already on disk): {', '.join(skipped)}")
     failed: list[str] = []
     quota_hit = False
@@ -175,14 +184,14 @@ def run_batch(jobs_path: Path, thinking: str) -> int:
             failed += [j["id"] for j in pending[i:]]
             break
         batch = pending[i:i + MAX_CONCURRENT]
-        with ThreadPoolExecutor(max_workers=MAX_CONCURRENT) as pool:
+        with ThreadPoolExecutor(max_workers=1 if mcp_plan else MAX_CONCURRENT) as pool:
             futs = {
                 j["id"]: pool.submit(
                     generate, j["prompt"], root / j["out"],
                     [root / r for r in ([j["ref"]] if isinstance(j.get("ref"), str) else j.get("ref", []))],
                     ratio=j.get("ratio", ratio), size=j.get("size", size),
                     background=j.get("background", "transparent"), thinking=thinking,
-                    ledger=ledger, label=j["id"],
+                    ledger=ledger, label=j["id"], mcp_plan=mcp_plan,
                 )
                 for j in batch
             }
@@ -200,12 +209,15 @@ def run_batch(jobs_path: Path, thinking: str) -> int:
         print(f"\nNot generated: {', '.join(failed)}. Re-run the same command to retry only those"
               + (" (quota/capacity limit hit; wait before retrying)." if quota_hit else "."), file=sys.stderr)
         return 1
-    print("all layers generated")
+    if not mcp_plan:
+        print("all layers generated")
     return 0
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mcp-plan", action="store_true",
+                    help="Print offline agent requests as JSON Lines without uploading or generating")
     ap.add_argument("--env-file", help="Read EVOLINK_API_KEY / EVOLINK_AI_API from this file")
     ap.add_argument("--thinking", default="medium", choices=sorted(THINKING))
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -220,16 +232,17 @@ def main() -> None:
     b = sub.add_parser("batch", help="generate every layer in prompts.json")
     b.add_argument("--jobs", required=True)
     args = ap.parse_args()
-    if args.env_file:
-        load_env_file(args.env_file)
-    api_key()  # fail before any network call when the key is missing
+    if not args.mcp_plan:
+        if args.env_file:
+            load_env_file(args.env_file)
+        api_key()
     if args.cmd == "one":
         out = Path(args.out)
         generate(args.prompt, out, [Path(r) for r in args.ref], ratio=args.ratio, size=args.size,
                  background=args.background, thinking=args.thinking,
-                 ledger=Path(args.ledger) if args.ledger else out.resolve().parent / "evolink-tasks.jsonl")
+                 mcp_plan=args.mcp_plan, ledger=Path(args.ledger) if args.ledger else out.resolve().parent / "evolink-tasks.jsonl")
     else:
-        sys.exit(run_batch(Path(args.jobs).resolve(), args.thinking))
+        sys.exit(run_batch(Path(args.jobs).resolve(), args.thinking, args.mcp_plan))
 
 
 if __name__ == "__main__":
