@@ -61,6 +61,7 @@ h1{{font-family:"{F['serif']}",serif;font-weight:600;letter-spacing:.06em;line-h
 .note{{font-size:18px;letter-spacing:.12em;color:var(--ink2);opacity:.75}}
 .badge{{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%%;border:1.5px solid var(--brass);color:var(--brass);background:rgba(20,17,14,.35)}}
 .badge .l1{{font-size:24px;letter-spacing:.3em}}
+.light .badge{{background:rgba(255,252,246,.78)}}
 .badge .l2{{font-family:"{F['serif']}";font-size:44px;font-weight:600;margin-top:6px;color:var(--ink)}}
 """
 TOP = '<div class="shade" style="background:linear-gradient(180deg,rgba(16,13,10,.55) 0%,rgba(16,13,10,0) 38%)"></div>'
@@ -82,7 +83,10 @@ def eyebrow(e):
 
 
 def foot(n, total):
-    return (f'<div class="foot"><span class="brand">{BRAND.get("local", "")}<em>{BRAND.get("latin", "")}</em></span>'
+    loc, lat = BRAND.get("local", ""), BRAND.get("latin", "")
+    if loc.casefold() == lat.casefold():  # English brands: print the name once
+        loc = ""
+    return (f'<div class="foot"><span class="brand">{loc}<em>{lat}</em></span>'
             f'<span>{n:02d} / {total:02d}</span></div>')
 
 
