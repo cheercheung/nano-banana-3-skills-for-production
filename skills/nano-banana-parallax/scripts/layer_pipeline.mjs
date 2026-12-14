@@ -91,9 +91,11 @@ function parseCssColor(raw) {
 
 function evolinkKey() {
   const key = process.env.EVOLINK_API_KEY || process.env.EVOLINK_AI_API || process.env.evolink_ai_api;
-  if (!key) {
+  if (!key?.trim()) {
     throw new Error(
-      'Missing EVOLINK_API_KEY. Create a key at https://evolink.ai, then export it or pass --env-file=.env.'
+      'Missing EVOLINK_API_KEY. Set it locally or use --env-file with Node. Never paste it in chat.\n' +
+      'Create a key: https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-parallax_key\n' +
+      'Or connect EvoLink MCP in your agent and use --mcp-plan: https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-parallax_mcp'
     );
   }
   return key.trim();
@@ -181,7 +183,7 @@ export async function generateImage(
     model = process.env.EVOLINK_IMAGE_MODEL || DEFAULT_MODEL,
     aspectRatio = '16:9',
     imageSize = '4K',
-    thinkingLevel = 'medium',
+    mcpPlan = false, thinkingLevel = 'medium',
     background = 'auto',
   } = {}
 ) {
@@ -193,21 +195,27 @@ export async function generateImage(
   if (!BACKGROUNDS.has(bg)) {
     throw new Error(`Invalid --background "${background}". Use: auto, transparent, opaque.`);
   }
+  const input = {
+    prompt,
+    size: aspectRatio,
+    quality: imageSize,
+    background: bg,
+    model_params: { thinking_level: THINKING_TO_EVOLINK[thinking] },
+  };
+
+  if (mcpPlan) {
+    if (!fs.existsSync(outPath)) {
+      console.log(JSON.stringify({ model, input, refs: refPaths, out: outPath, ledger: path.join(path.dirname(outPath), 'evolink-tasks.jsonl') }));
+    }
+    return;
+  }
   const key = evolinkKey();
 
   // EvoLink takes reference images as URLs: upload each local --ref once per call.
   const imageUrls = [];
   for (const refPath of refPaths) imageUrls.push(await uploadReference(refPath, key));
 
-  const params = {
-    model,
-    prompt,
-    size: aspectRatio,
-    quality: imageSize,
-    background: bg,
-    ...(imageUrls.length ? { image_urls: imageUrls } : {}),
-    model_params: { thinking_level: THINKING_TO_EVOLINK[thinking] },
-  };
+  const params = { model, ...input, ...(imageUrls.length ? { image_urls: imageUrls } : {}) };
 
   const backoffMs = [0, 2000, 5000, 10000];
   let imageBytes = null;
@@ -666,6 +674,7 @@ export async function checkPixelContrast(
 }
 
 const ALL_CLI_OPTS = {
+  'mcp-plan': { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
   prompt: { type: 'string' },
   out: { type: 'string' },
@@ -690,7 +699,7 @@ const ALL_CLI_OPTS = {
 };
 
 const CMD_FLAGS = {
-  generate: ['help', 'prompt', 'out', 'ref', 'model', 'size', 'ratio', 'thinking', 'background'],
+  generate: ['help', 'mcp-plan', 'prompt', 'out', 'ref', 'model', 'size', 'ratio', 'thinking', 'background'],
   'export-base': ['help', 'src', 'out'],
   'clean-rgba': ['help', 'src', 'out', 'bleed', 'flip-x', 'png-out', 'split-left', 'split-right'],
   'inspect-alpha': ['help', 'src'],
@@ -702,6 +711,7 @@ function printHelp() {
 
 Subcommands:
   generate        Generate a 4K image via the EvoLink API (gemini-nano-banana-3, needs EVOLINK_API_KEY)
+                  [--mcp-plan]  Print an offline agent request (JSON Lines) instead of submitting
                   --prompt <text> --out <path> [--ref <path>]...
                   [--background auto|transparent|opaque] [--thinking minimal|medium|high]
                   [--model <id>] [--size 4K] [--ratio 16:9]
@@ -738,7 +748,7 @@ async function main() {
   if (cmd === 'generate') {
     await generateImage(requireVal(values, 'prompt'), requireVal(values, 'out'), values.ref || [], {
       model: values.model || process.env.EVOLINK_IMAGE_MODEL || DEFAULT_MODEL,
-      aspectRatio: values.ratio || '16:9',
+      mcpPlan: values['mcp-plan'], aspectRatio: values.ratio || '16:9',
       imageSize: values.size || '4K',
       thinkingLevel: values.thinking || 'medium',
       background: values.background || 'auto',

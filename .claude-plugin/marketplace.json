@@ -4,14 +4,14 @@
     "name": "cheercheung"
   },
   "metadata": {
-    "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key: 4K scroll-driven parallax websites, Live2D-style interactive characters, full e-commerce image sets (detail pages and ad variants), and interactive relighting pages where every lamp in a scene switches on and off, from one image or one sentence.",
-    "version": "1.4.0"
+    "description": "Build parallax websites, Live2D-style characters, 2.5D posters, e-commerce image sets and interactive lighting demos with Nano Banana 3. Connect via EvoLink API key or MCP.",
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "nano-banana-3-skills",
-      "description": "Agent skills that turn Nano Banana 3 into finished, shippable work, running on one EvoLink API key: 4K scroll-driven parallax websites, Live2D-style interactive characters, full e-commerce image sets (detail pages and ad variants), and interactive relighting pages where every lamp in a scene switches on and off, from one image or one sentence.",
-      "version": "1.4.0",
+      "description": "Build parallax websites, Live2D-style characters, 2.5D posters, e-commerce image sets and interactive lighting demos with Nano Banana 3. Connect via EvoLink API key or MCP.",
+      "version": "1.5.0",
       "source": "./"
     }
   ]

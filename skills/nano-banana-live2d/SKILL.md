@@ -13,11 +13,11 @@ description: >-
   into Live2D, build a VTuber-style web avatar, or "nano banana live2d". Not for
   official Cubism .moc3 projects, and not for parallax websites (use
   nano-banana-parallax).
-homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
 license: Apache-2.0
 metadata:
+  homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
   author: cheercheung
-  version: "1.1.0"
+  version: "1.2.0"
   model: gemini-nano-banana-3 via EvoLink
 ---
 
@@ -37,6 +37,27 @@ checklist on the right, an FPS badge. This is the default layout; `build --ui cl
   landmark calibration and packaging, so positions are deterministic and reproducible.
 - Measured results, failure cases and their fixes: [references/evals.md](references/evals.md).
 
+## Connect EvoLink before generating
+
+On setup or first generation, check only whether `EVOLINK_API_KEY` (also accepts `EVOLINK_AI_API` or `evolink_ai_api`) is set in the process or in a private file the user selected. For MCP, check the host agent’s EvoLink tools with a free `get_model` lookup. Reuse the user's chosen route, otherwise use an existing key first, then connected MCP. Local rendering and QA require neither.
+
+If neither route is ready, offer both links below in the user’s language and pause generation. When setup is complete, resume the original request.
+- [Create an EvoLink API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-live2d_key). Have the user set it locally or fill a copy of `.env.example` outside the repository. Use `node --env-file=/path/to/.env` before the script name when loading a file. Omit that flag for an exported key or MCP. Never request the key in chat, display it, or include it in outputs.
+- [Connect EvoLink MCP](https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-live2d_mcp). With the user’s consent, add `https://mcp.evolink.ai/mcp` in the agent and sign in by browser. In Codex, use `codex mcp add evolink --url https://mcp.evolink.ai/mcp` only if missing. For an existing connection that needs authentication, use `codex mcp login evolink` or Claude Code's `/mcp` menu. No API key is needed for this route.
+
+Before spending on either route, agree on the output and cost or batch budget. Setup alone authorizes no paid calls. Do not switch routes on a failure or resubmit an unresolved task.
+
+### With a connected MCP agent
+
+Use the following procedure **instead of** the API generation commands below. Keep all local steps.
+
+Use `node $P generate --mcp-plan …` for the master if needed. Run local `plan`, then `node $P layers --plan plan.json --mcp-plan`. Save each result at its exact target, including `layers/raw_crop/`. Run that layers command again to restore the cropped parts to full canvas before `clean`. For a replacement, move both the rejected raw layer and its corresponding raw crop aside. Use `--only <id>`. The agent must enforce the approved budget on MCP.
+
+1. The planner runs offline and emits one JSON object per missing output. Empty output after a successful run means nothing is pending. Check `get_model` for the requested model (default `gemini-nano-banana-3`). Confirm the required settings are supported.
+2. Upload the intended `refs` in order with `upload_file` or `prepare_upload` and `get_upload`. Put their URLs in `input.image_urls` only when present. Send only `model` and `input` to `estimate_cost`. Show settings and cost and wait for approval unless an approved batch covers them. Stop if the cap cannot be checked.
+3. Call `generate_image` once with those exact arguments. Use a ready result or poll `get_task` with the returned ID. On interruption recover the task before retrying. Save the verified image to `out` (create parent folders, preserve alpha). Never forward credentials to download URLs.
+4. Append one JSON line to `ledger` with `out`, `task_id`, `model`, `usage` and actual `usd` when reported. Mark missing costs unknown and do not rely on summed ledger totals when charges are missing. Recheck the remaining budget and inspect results before proceeding.
+
 ## Setup
 
 ```bash
@@ -44,7 +65,6 @@ cd <skill-root>/scripts && npm install          # sharp + playwright
 npx playwright install chromium                  # browser QA, once
 ```
 
-- EvoLink key: `EVOLINK_API_KEY`, passed with `node --env-file=<.env> ...`; see `.env.example`
 - `ffmpeg` is needed only for the demo video
 - Below, `P=<skill-root>/scripts/live2d_pipeline.mjs` and `Q=<skill-root>/scripts/qa_capture.mjs`. Use one
   working folder per character and run the commands inside it.
@@ -57,7 +77,7 @@ npx playwright install chromium                  # browser QA, once
 | lite | master 1 + cutout 1 + 7 parts = 9 | about $0.49 | about 55 s |
 | uploaded image | plus 1 normalize pass | +$0.06 | +35 s |
 
-Each call is $0.05 to $0.076 and 24 to 56 s. `layers` stops at `--budget` (use 1.2 per character). Check
+Each call is $0.05 to $0.076 and 24 to 56 s. The API `layers` budget is an estimate. Set `APPROVED_USD` to the approved amount. Allow for calls already in flight. Check
 the ledger `evolink-tasks.jsonl` before re-generating anything.
 
 ## Workflow
@@ -95,7 +115,7 @@ Fill it in after looking at the master; fields are documented in
 ### 3. Plan and generate the layers
 ```bash
 node $P plan --profile profile.json --out plan.json           # writes reports/face-crop-preview.jpg: check the red box covers the head
-node --env-file=.env $P layers --plan plan.json --concurrency 4 --budget 1.2
+node --env-file=.env $P layers --plan plan.json --concurrency 4 --budget "${APPROVED_USD:?Set the approved budget in USD}"
 ```
 
 ### 4. Post-process, audit, contact sheets

@@ -179,7 +179,13 @@ function faceCropPx(fb) {
 // ---------------------------------------------------------------------------
 function evolinkKey() {
   const key = process.env.EVOLINK_API_KEY || process.env.EVOLINK_AI_API || process.env.evolink_ai_api;
-  if (!key) throw new Error('Missing EVOLINK_API_KEY (or EVOLINK_AI_API). Export it or pass --env-file=.env to node.');
+  if (!key?.trim()) {
+    throw new Error(
+      'Missing EVOLINK_API_KEY. Set it locally or use --env-file with Node. Never paste it in chat.\n' +
+      'Create a key: https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-live2d_key\n' +
+      'Or connect EvoLink MCP in your agent and use --mcp-plan: https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-live2d_mcp'
+    );
+  }
   return key.trim();
 }
 
@@ -259,20 +265,27 @@ async function downloadBytes(url) {
 
 export async function generateImage(prompt, outPath, refPaths = [], opts = {}) {
   const {
-    model = process.env.EVOLINK_IMAGE_MODEL || DEFAULT_MODEL,
+    mcpPlan = false, model = process.env.EVOLINK_IMAGE_MODEL || DEFAULT_MODEL,
     ratio = MASTER_RATIO, quality = MASTER_QUALITY, background = 'auto', thinking = 'medium',
     ledger = path.join(path.dirname(path.resolve(outPath)), 'evolink-tasks.jsonl'), tag = path.basename(outPath),
   } = opts;
   if (!['auto', 'transparent', 'opaque'].includes(background)) throw new Error(`Invalid background ${background}`);
   if (!THINKING_TO_EVOLINK[thinking]) throw new Error(`Invalid thinking ${thinking}`);
+  const input = {
+    prompt, size: ratio, quality, background,
+    model_params: { thinking_level: THINKING_TO_EVOLINK[thinking] },
+  };
+
+  if (mcpPlan) {
+    if (!fs.existsSync(outPath)) {
+      console.log(JSON.stringify({ model, input, refs: refPaths, out: outPath, ledger }));
+    }
+    return;
+  }
   const key = evolinkKey();
   const imageUrls = [];
   for (const r of refPaths) imageUrls.push(await uploadReference(r, key));
-  const params = {
-    model, prompt, size: ratio, quality, background,
-    ...(imageUrls.length ? { image_urls: imageUrls } : {}),
-    model_params: { thinking_level: THINKING_TO_EVOLINK[thinking] },
-  };
+  const params = { model, ...input, ...(imageUrls.length ? { image_urls: imageUrls } : {}) };
   const backoff = [0, 3000, 8000, 15000];
   const started = Date.now();
   let task = null; let bytes = null;
@@ -566,6 +579,29 @@ async function cmdLayers(v) {
   const only = v.only ? new Set(v.only.split(',')) : null;
   const force = Boolean(v.force);
   const queue = plan.layers.filter((l) => (!only || only.has(l.id)) && (force || !fs.existsSync(path.join(dir, `${l.id}.png`))));
+  if (v['mcp-plan']) {
+    if (force) throw new Error('Move rejected outputs (including raw_crop) aside before planning replacements.');
+    for (const layer of queue) {
+      const out = path.join(dir, layer.id + '.png');
+      let ref = master;
+      let target = out;
+      if (layer.crop) {
+        target = path.join(base, 'layers', 'raw_crop', layer.id + '.png');
+        if (fs.existsSync(target)) {
+          await uncrop(target, layer.crop, out);
+          continue;
+        }
+        ref = path.join(base, 'layers', 'face-crop-ref.png');
+        await ensureCropRef(master, layer.crop, ref);
+      }
+      await generateImage(layer.prompt, target, [ref], {
+        mcpPlan: true, ledger, ratio: plan.ratio, quality: plan.quality,
+        background: layer.background || 'transparent',
+      });
+    }
+    return;
+  }
+  if (queue.length) evolinkKey();
   console.log(`layers: ${queue.length} to generate (${plan.layers.length - queue.length} already present), budget $${budget}`);
   const conc = Math.max(1, Number(v.concurrency || 4));
   const results = [];
@@ -1136,6 +1172,7 @@ const HELP = `live2d_pipeline.mjs <command> [flags]
   build     --dir <work dir> [--height 1600] [--quality 90] [--out dist]
   cost      --ledger a.jsonl,b.jsonl
 
+Use --mcp-plan with generate or layers for offline agent requests (JSON Lines).
 EvoLink key: EVOLINK_API_KEY or EVOLINK_AI_API (node --env-file=.env ...).`;
 
 async function main() {
@@ -1144,7 +1181,7 @@ async function main() {
   const { values: v } = parseArgs({
     args: rest, allowPositionals: false, strict: true,
     options: {
-      prompt: { type: 'string' }, out: { type: 'string' }, ref: { type: 'string', multiple: true },
+      'mcp-plan': { type: 'boolean' }, prompt: { type: 'string' }, out: { type: 'string' }, ref: { type: 'string', multiple: true },
       background: { type: 'string' }, ratio: { type: 'string' }, size: { type: 'string' }, thinking: { type: 'string' },
       ledger: { type: 'string' }, input: { type: 'string' }, profile: { type: 'string' }, tier: { type: 'string' },
       master: { type: 'string' }, plan: { type: 'string' }, concurrency: { type: 'string' }, budget: { type: 'string' },
@@ -1159,7 +1196,7 @@ async function main() {
     case 'generate':
       need('prompt', 'out');
       await generateImage(v.prompt, v.out, v.ref || [], {
-        background: v.background || 'opaque', ratio: v.ratio || MASTER_RATIO, quality: v.size || MASTER_QUALITY,
+        mcpPlan: v['mcp-plan'], background: v.background || 'opaque', ratio: v.ratio || MASTER_RATIO, quality: v.size || MASTER_QUALITY,
         thinking: v.thinking || 'medium', ...(v.ledger ? { ledger: v.ledger } : {}),
       });
       break;

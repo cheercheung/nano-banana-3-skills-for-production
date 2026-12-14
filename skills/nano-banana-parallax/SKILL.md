@@ -6,26 +6,46 @@ description: >-
   Playwright pixel-contrast QA. Images are generated through EvoLink (API key or
   EvoLink MCP). Use when creating a parallax website, scrollytelling microsite,
   immersive 2.5D landing page, or layered visual story.
-homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
 license: Apache-2.0
 metadata:
+  homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
   author: Google Gemini (original); EvoLink (image-generation adapter)
   origin: https://github.com/google-gemini/demolab/tree/482f4ef/skills/nano-banana-parallax
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Nano Banana Parallax
 
 Adapted from Google's `nano-banana-parallax` skill (Apache-2.0, see `LICENSE`
 and `NOTICE`). Images are generated through EvoLink: set `EVOLINK_API_KEY` (see
-`.env.example`) or connect the EvoLink MCP server. Every CLI flag, prompt
-recipe, and QA step below matches the original. Acceptance scenarios live in
+`.env.example`) or connect the EvoLink MCP server. Acceptance scenarios live in
 [evals](references/evals.md).
 
 Follow this five-stage workflow to plan, generate, engineer, and verify a
 self-contained `4K` (`3840 x 2160`) scroll-driven parallax site.
 
 --------------------------------------------------------------------------------
+
+## Connect EvoLink before generating
+
+On setup or first generation, check only whether `EVOLINK_API_KEY` (also accepts `EVOLINK_AI_API` or `evolink_ai_api`) is set in the process or in a private file the user selected. For MCP, check the host agent’s EvoLink tools with a free `get_model` lookup. Reuse the user's chosen route, otherwise use an existing key first, then connected MCP. Local rendering and QA require neither.
+
+If neither route is ready, offer both links below in the user’s language and pause generation. When setup is complete, resume the original request.
+- [Create an EvoLink API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-parallax_key). Have the user set it locally or fill a copy of `.env.example` outside the repository. Use `node --env-file=/path/to/.env` before the script name when loading a file. Omit that flag for an exported key or MCP. Never request the key in chat, display it, or include it in outputs.
+- [Connect EvoLink MCP](https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-parallax_mcp). With the user’s consent, add `https://mcp.evolink.ai/mcp` in the agent and sign in by browser. In Codex, use `codex mcp add evolink --url https://mcp.evolink.ai/mcp` only if missing. For an existing connection that needs authentication, use `codex mcp login evolink` or Claude Code's `/mcp` menu. No API key is needed for this route.
+
+Before spending on either route, agree on the output and cost or batch budget. Setup alone authorizes no paid calls. Do not switch routes on a failure or resubmit an unresolved task.
+
+### With a connected MCP agent
+
+Use the following procedure **instead of** the API generation commands below. Keep all local steps.
+
+Add `--mcp-plan` to each `layer_pipeline.mjs generate` command. Finish the opaque scene before planning its transparent layers. Keep the same reference order, output names and local QA. Match the 3840 × 2160 canvas for 4K 16:9 layers before processing.
+
+1. The planner runs offline and emits one JSON object per missing output. Empty output after a successful run means nothing is pending. Check `get_model` for the requested model (default `gemini-nano-banana-3`). Confirm the required settings are supported.
+2. Upload the intended `refs` in order with `upload_file` or `prepare_upload` and `get_upload`. Put their URLs in `input.image_urls` only when present. Send only `model` and `input` to `estimate_cost`. Show settings and cost and wait for approval unless an approved batch covers them. Stop if the cap cannot be checked.
+3. Call `generate_image` once with those exact arguments. Use a ready result or poll `get_task` with the returned ID. On interruption recover the task before retrying. Save the verified image to `out` (create parent folders, preserve alpha). Never forward credentials to download URLs.
+4. Append one JSON line to `ledger` with `out`, `task_id`, `model`, `usage` and actual `usd` when reported. Mark missing costs unknown and do not rely on summed ledger totals when charges are missing. Recheck the remaining budget and inspect results before proceeding.
 
 ## 1. Plan the Whole Frame Before Generating Anything
 
@@ -200,23 +220,6 @@ until done) and reads credentials strictly from the user's environment at
 asset-generation time (the shipped static site makes zero runtime API calls and
 contains no keys):
 
--   **Environment variable:** Export `EVOLINK_API_KEY` (create one at
-    `https://evolink.ai`; template in `{skill_dir}/.env.example`), with optional `EVOLINK_IMAGE_MODEL` (defaults to
-    `gemini-nano-banana-3`). If you store your key in a local `.env` file outside
-    the repository, pass
-    `node --env-file=.env {skill_dir}/scripts/layer_pipeline.mjs ...`. Keep keys
-    out of source code, CLI flags, repositories, and `dist/`. If no key is set,
-    ask the user to export one or to connect the EvoLink MCP server before
-    generating. `curl` must be on `PATH` (used to upload `--ref` images).
--   **EvoLink MCP instead of a key:** If no key is set but the EvoLink MCP
-    server (`https://mcp.evolink.ai/mcp`, browser OAuth) is connected, generate
-    each image with its tools instead of `layer_pipeline.mjs generate`: read the
-    `gemini-nano-banana-3` inputs with `get_model`, upload each local reference
-    with `upload_file`, call `estimate_cost` and get the user's approval, then
-    `generate_image` with the same `size`, `quality`, `background`, prompt, and
-    reference URLs, poll `get_task`, and download the result to the planned
-    `work/sN_*_raw.png` path. Every later step (`export-base`, `clean-rgba`,
-    `inspect-alpha`, QA) runs locally and needs no key.
 -   **Flag mapping:** `--ratio` -> `size`, `--size` -> `quality` (`1K`, `2K`,
     `4K`, `8K`), `--background` -> `background`, `--thinking minimal|medium|high`
     -> `model_params.thinking_level` `min|medium|high`. Each local `--ref` is

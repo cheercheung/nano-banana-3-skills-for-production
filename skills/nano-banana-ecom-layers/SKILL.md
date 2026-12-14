@@ -9,11 +9,11 @@ description: >-
   editable copy and prices. Use when the user asks for product detail pages, a 详情页 set, ad / 投流
   variants, marketplace main images, "split my product photo into layers", or "one product image, a whole
   store set". Not for parallax websites (nano-banana-parallax) or animated characters (nano-banana-live2d).
-homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
 license: Apache-2.0
 metadata:
+  homepage: https://github.com/cheercheung/nano-banana-3-skills-for-production
   author: cheercheung
-  version: "1.0.0"
+  version: "1.2.0"
   model: gemini-nano-banana-3 via EvoLink
 ---
 
@@ -33,14 +33,34 @@ Input: one product (a photo, or a description). Output: `out/pages/` 12 detail p
   Use the transparent layers to *show* the split, and as references when asking Nano Banana 3 to place the
   product somewhere new.
 
+## Connect EvoLink before generating
+
+On setup or first generation, check only whether `EVOLINK_API_KEY` is set in the process or in a private file the user selected. For MCP, check the host agent’s EvoLink tools with a free `get_model` lookup. Reuse the user's chosen route, otherwise use an existing key first, then connected MCP. Local rendering and QA require neither.
+
+If neither route is ready, offer both links below in the user’s language and pause generation. When setup is complete, resume the original request.
+- [Create an EvoLink API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-ecom-layers_key). Have the user set it locally or fill a copy of `.env.example` outside the repository. Use `nb3.py --env /path/to/.env jobs.json` for a file or export the variable. Never request the key in chat, display it, or include it in outputs.
+- [Connect EvoLink MCP](https://evolink.ai/mcp?utm_source=github&utm_medium=skill&utm_campaign=nano-banana-3-skills&utm_content=nano-banana-ecom-layers_mcp). With the user’s consent, add `https://mcp.evolink.ai/mcp` in the agent and sign in by browser. In Codex, use `codex mcp add evolink --url https://mcp.evolink.ai/mcp` only if missing. For an existing connection that needs authentication, use `codex mcp login evolink` or Claude Code's `/mcp` menu. No API key is needed for this route.
+
+Before spending on either route, agree on the output and cost or batch budget. Setup alone authorizes no paid calls. Do not switch routes on a failure or resubmit an unresolved task.
+
+### With a connected MCP agent
+
+Use the following procedure **instead of** the API generation commands below. Keep all local steps.
+
+Run `python3 <skill-root>/scripts/nb3.py --mcp-plan jobs.json`. It prints only the earliest incomplete stage. Save and inspect every output, then repeat for the next stage. Preserve each job ID in the ledger.
+
+1. The planner runs offline and emits one JSON object per missing output. Empty output after a successful run means nothing is pending. Check `get_model` for the requested model (default `gemini-nano-banana-3`). Confirm the required settings are supported.
+2. Upload the intended `refs` in order with `upload_file` or `prepare_upload` and `get_upload`. Put their URLs in `input.image_urls` only when present. Send only `model` and `input` to `estimate_cost`. Show settings and cost and wait for approval unless an approved batch covers them. Stop if the cap cannot be checked.
+3. Call `generate_image` once with those exact arguments. Use a ready result or poll `get_task` with the returned ID. On interruption recover the task before retrying. Save the verified image to `out` (create parent folders, preserve alpha). Never forward credentials to download URLs.
+4. Append one JSON line to `ledger` with `out`, `task_id`, `model`, `usage` and actual `usd` when reported. Mark missing costs unknown and do not rely on summed ledger totals when charges are missing. Recheck the remaining budget and inspect results before proceeding.
+
 ## Setup
 
 ```bash
 cd <skill-root>/scripts && npm install && npx playwright install chromium   # or CHROME=chrome to use local Chrome
 ```
 
-- EvoLink key in `EVOLINK_API_KEY`; copy `.env.example` to a `.env` outside the repo. `nb3.py` uses only
-  the Python standard library and `curl`.
+- The API client uses the Python standard library and `curl`.
 - One working folder per product; run everything inside it.
 
 ## Workflow
