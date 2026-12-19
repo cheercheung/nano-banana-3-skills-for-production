@@ -36,6 +36,7 @@ checklist on the right, an FPS badge. This is the default layout; `build --ui cl
   closed-eye and open-mouth states. Scripts *measure and assemble*: silhouette clipping, registration checks,
   landmark calibration and packaging, so positions are deterministic and reproducible.
 - Measured results, failure cases and their fixes: [references/evals.md](references/evals.md).
+- If presenting a finished character as an interactive demo or recording a promo, see [the Sumus demo reference](references/sumus-live2d-demo.md). It is presentation inspiration, not a replacement pipeline.
 
 ## Connect EvoLink before generating
 
